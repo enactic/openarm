@@ -13,9 +13,22 @@ import BlockVideo from '@site/src/components/BlockVideo';
 
 MJCFs (MuJoCo description Files) are XML files used to describe all the moving components of a scene, enabling the experimentation of algorithms in a reproducible environment.
 
-To get started, download the [latest MuJoCo binaries](https://github.com/google-deepmind/mujoco/releases) and open a simulate window.
+The [openarm_mujoco README](https://github.com/enactic/openarm_mujoco#usage) has installation instructions for the `openarm-mujoco` package. After installing it, launch the OpenArm V2 Cell scene with:
 
-For example, for MuJoCo 3.3.4 on x86 linux:
+```sh
+openarm-mujoco-launch
+```
+
+From a source checkout of [openarm_mujoco](https://github.com/enactic/openarm_mujoco), launch the V1 pedestal scene with:
+
+```sh
+openarm-mujoco-launch v1/pedestal/pedestal.xml
+```
+
+### Open a scene in the desktop viewer
+
+You can also download the [latest MuJoCo binaries](https://github.com/google-deepmind/mujoco/releases) and use the `simulate` viewer. For example, for MuJoCo 3.3.4 on x86 Linux:
+
 ```sh
 MUJOCO_VERSION="3.3.4"
 wget -q --show-progress "https://github.com/google-deepmind/mujoco/releases/download/${MUJOCO_VERSION}/mujoco-${MUJOCO_VERSION}-linux-x86_64.tar.gz"
@@ -25,12 +38,7 @@ cd "mujoco-${MUJOCO_VERSION}/bin"
 ./simulate
 ```
 
-Then, clone the [openarm_mujoco](https://github.com/enactic/openarm_mujoco) repository:
-```sh
-git clone https://github.com/enactic/openarm_mujoco.git
-```
-
-Open a file explorer and drag the `v1/openarm_bimanual.xml` file into the simulate window.
+Clone [openarm_mujoco](https://github.com/enactic/openarm_mujoco), then drag a scene such as `v1/pedestal/pedestal.xml` or `v2/pedestal/pedestal_effort.xml` into the simulate window.
 
 
 ## Mujoco Tutorial
@@ -43,6 +51,6 @@ The MJCF is composed of a set of visual (group 2) and collision (group 3) geom g
 
 The convex hull of the collision geometries is used to determine the physics of the simulation.
 
-## ROS2 Bridge via Docker and WebSockets
+## ROS 2 integration
 
-To simulate OpenArm with realistic physics, MuJoCo can be used as a mock hardware interface. This ROS2 package will be available shortly after the v1 release.
+The [openarm_ros2](https://github.com/enactic/openarm_ros2) repository provides ROS 2 control and MoveIt packages. See the [ROS 2 installation guide](https://docs.openarm.dev/api-reference/ros2/install) for supported hardware and setup instructions.
