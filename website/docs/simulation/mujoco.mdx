@@ -7,42 +7,43 @@ import BlockVideo from '@site/src/components/BlockVideo';
 
 # MuJoCo
 
-<BlockImage src="simulation/mujoco/mjcf-bimanual.png" alt="Bimanual MJCF" width="35%" />
+OpenArm provides MJCF (MuJoCo XML) models of its robot arms and Cell for physics simulation in [MuJoCo](https://mujoco.org/).
 
-[**Mu**lti-**Jo**int dynamics with **Co**ntact](https://mujoco.org/) is a physics engine maintained by Google Deepmind.
+[Try OpenArm in your browser](https://enactic.github.io/openarm_mujoco/). The demo opens a V2 Cell scene with two arms. Use the scene selector to try other tasks, or see the [Web controls](https://github.com/enactic/openarm_mujoco/blob/master/web/README.md) for keyboard and WebXR operation.
 
-MJCFs (MuJoCo description Files) are XML files used to describe all the moving components of a scene, enabling the experimentation of algorithms in a reproducible environment.
+## Run the V2 Cell locally
 
-To get started, download the [latest MuJoCo binaries](https://github.com/google-deepmind/mujoco/releases) and open a simulate window.
+On Linux with Python 3.10 or later, install the [OpenArm MuJoCo package](https://pypi.org/project/openarm-mujoco/) in a virtual environment:
 
-For example, for MuJoCo 3.3.4 on x86 linux:
-```sh
-MUJOCO_VERSION="3.3.4"
-wget -q --show-progress "https://github.com/google-deepmind/mujoco/releases/download/${MUJOCO_VERSION}/mujoco-${MUJOCO_VERSION}-linux-x86_64.tar.gz"
-tar --extract --gzip --verbose --file="mujoco-${MUJOCO_VERSION}-linux-x86_64.tar.gz"
-rm "mujoco-${MUJOCO_VERSION}-linux-x86_64.tar.gz"
-cd "mujoco-${MUJOCO_VERSION}/bin"
-./simulate
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install openarm-mujoco
+openarm-mujoco-launch
 ```
 
-Then, clone the [openarm_mujoco](https://github.com/enactic/openarm_mujoco) repository:
-```sh
+The package includes the V2 models and installs a compatible version of MuJoCo. The launcher opens the Cell at its `home` pose. The standard scene accepts joint position targets. For direct arm torque control, the V2 pedestal has a dedicated `v2/pedestal/pedestal_effort.xml` entry in the [model repository](https://github.com/enactic/openarm_mujoco). Its arm actuators accept N·m and its grippers accept position targets.
+
+## Open the V1 dual-arm example {/* #mujoco-tutorial */}
+
+<BlockImage src="simulation/mujoco/mjcf-bimanual.png" alt="OpenArm V1 dual-arm model in MuJoCo" width="35%" />
+
+With the virtual environment above active, clone the model repository to get the V1 assets:
+
+```bash
 git clone https://github.com/enactic/openarm_mujoco.git
+cd openarm_mujoco
+openarm-mujoco-launch v1/pedestal/pedestal.xml
 ```
 
-Open a file explorer and drag the `v1/openarm_bimanual.xml` file into the simulate window.
-
-
-## Mujoco Tutorial
+This opens the position-controlled dual arm on its column with a floor and lights. To reproduce the floorless example in the video, open MuJoCo's native `simulate` viewer and drag `v1/openarm_bimanual.xml` from the checkout into its window. The viewer is available in the [MuJoCo binary releases](https://github.com/google-deepmind/mujoco/releases).
 
 <BlockVideo src="simulation/mujoco/tutorial.mp4" width="65%"/>
 
-MuJoCo uses torque control for actuators. This enables more realistic simulation, but requires control to be handled by client code.
+## Inspect collisions
 
-The MJCF is composed of a set of visual (group 2) and collision (group 3) geom groups.
+In the native viewer, open **Group Enable → Geom groups**. Enable group **3** to see arm and gripper collisions, or group **4** for the V2 Cell enclosure and lift. Hide the corresponding visual group (**2** for the arms, **1** for the Cell) to see the collision shapes underneath. Enable **Rendering → Model Elements → Convex Hull** to inspect the hulls used for mesh contacts.
 
-The convex hull of the collision geometries is used to determine the physics of the simulation.
+## ROS 2 integration {/* #ros2-bridge-via-docker-and-websockets */}
 
-## ROS2 Bridge via Docker and WebSockets
-
-To simulate OpenArm with realistic physics, MuJoCo can be used as a mock hardware interface. This ROS2 package will be available shortly after the v1 release.
+The [OpenArm MuJoCo hardware interface](https://github.com/enactic/openarm_mujoco_hardware) connects `ros2_control` to a browser simulation over WebSockets. Its README describes the original ROS 2 Humble setup and links to the browser client for that bridge. The current [OpenArm MoveIt launch file](https://github.com/enactic/openarm_ros2/blob/main/openarm_bimanual_moveit_config/launch/demo.launch.py) does not use the historical `hardware_type:=mujoco` argument to select a backend.
