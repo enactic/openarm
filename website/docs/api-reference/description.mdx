@@ -8,11 +8,11 @@ import BlockImage from '@site/src/components/BlockImage';
 
 # OpenArm Description Package
 
-## Overview
+## Overview {/* #overview */}
 
 This [OpenArm description](https://github.com/enactic/openarm_description) package contains URDF/xacro description files for the OpenArm robot system, supporting both v1.0 and v2.0 hardware in bimanual configuration.
 
-## Table of Contents
+## Table of Contents {/* #table-of-contents */}
 
 <TOCInline
   toc={toc.filter(({ value }) => !['Overview', 'Table of Contents'].includes(value))}
@@ -21,7 +21,7 @@ This [OpenArm description](https://github.com/enactic/openarm_description) packa
 
 ---
 
-## Supported Robot Versions
+## Supported Robot Versions {/* #supported-robot-versions */}
 
 | Version | `arm_type` values | Configuration style |
 |---|---|---|
@@ -32,7 +32,7 @@ Both versions share the same launch file and entry point. The `arm_type` argumen
 
 ---
 
-## Xacro Structure
+## Xacro Structure {/* #xacro-structure */}
 
 Assets are organized per robot version under `assets/robot/`:
 
@@ -63,7 +63,7 @@ assets/
     └── pinch_gripper/          # Used in v2.0
 ```
 
-### v2.0 Robot Presets
+### v2.0 Robot Presets {/* #v20-robot-presets */}
 
 v2.0 uses a preset-based system. A single `robot_preset` argument selects the full robot configuration:
 
@@ -88,7 +88,7 @@ A preset lists the components of the robot (`body`, `primary_arm`, `secondary_ar
 
 To use your own configuration, add a new YAML file to the `robot_presets` directory based on an existing preset, and pass its file name without `.yaml` as `robot_preset`.
 
-### v2.0 Links and Joints
+### v2.0 Links and Joints {/* #v20-links-and-joints */}
 
 The URDF generated with `default_bimanual` has the following links and joints. `<side>` is `left` or `right`.
 
@@ -107,7 +107,7 @@ The URDF generated with `default_bimanual` has the following links and joints. `
 
 ---
 
-## Installation
+## Installation {/* #installation */}
 
 To use this package, make sure you have [ROS2 installed](ros2/install). Then set up the workspace:
 
@@ -135,11 +135,11 @@ source $ROS_WS/install/setup.bash
 
 ---
 
-## Universal Robot Description Files (URDF)
+## Universal Robot Description Files (URDF) {/* #universal-robot-description-files-urdf */}
 
 The coordinate transforms of each link and joint constraints of OpenArm are defined in the URDF. ROS2 uses an XML macro language called xacro to generate these files.
 
-### Visualization
+### Visualization {/* #visualization */}
 
 To display the robot in RViz with a simple joint state GUI:
 
@@ -147,7 +147,7 @@ To display the robot in RViz with a simple joint state GUI:
 If you're receiving errors regarding the `.dae` files, try changing mesh formats to `.stl` or `.obj`.
 :::
 
-#### OpenArm v2.0
+#### OpenArm v2.0 {/* #openarm-v20 */}
 
 ```bash
 # Bimanual (default)
@@ -171,7 +171,7 @@ ros2 launch openarm_description display_openarm.launch.py arm_type:=v2.0 emit_gr
 
 <BlockImage src="software/description/bimanual_v2.0.png" alt="OpenArm v2.0 Bimanual URDF RViz" width="85%" />
 
-#### OpenArm v1.0
+#### OpenArm v1.0 {/* #openarm-v10 */}
 
 ```bash
 ros2 launch openarm_description display_openarm.launch.py arm_type:=v1.0
@@ -179,9 +179,9 @@ ros2 launch openarm_description display_openarm.launch.py arm_type:=v1.0
 
 <BlockImage src="software/description/bimanual_v1.0.png" alt="OpenArm v1.0 Bimanual URDF RViz" width="85%" />
 
-### Generate URDF Files
+### Generate URDF Files {/* #generate-urdf-files */}
 
-#### OpenArm v2.0
+#### OpenArm v2.0 {/* #openarm-v20-1 */}
 
 ```bash
 # Bimanual
@@ -208,7 +208,7 @@ To control the real hardware, pass `use_fake_hardware:=false`, which uses `opena
 `openarm_bringup` in [openarm_ros2](ros2/control) passes these arguments for you.
 :::
 
-#### OpenArm v1.0
+#### OpenArm v1.0 {/* #openarm-v10-1 */}
 
 ```bash
 # Bimanual
@@ -226,18 +226,18 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/assets/ro
 
 ---
 
-## Available Arguments
+## Available Arguments {/* #available-arguments */}
 
 Below are some configurable variables for the OpenArm robot description that allow customization when generating URDFs with xacro.
 
-### Common Arguments
+### Common Arguments {/* #common-arguments */}
 
 | Argument | Default | Description |
 |---|---|---|
 | `arm_type` | `v20` | Robot version. See [Supported Robot Versions](#supported-robot-versions) for accepted values. |
 | `rviz_config` | `bimanual.rviz` | RViz config file to load |
 
-### v2.0 Arguments
+### v2.0 Arguments {/* #v20-arguments */}
 
 | Argument | Default | Description |
 |---|---|---|
@@ -252,7 +252,7 @@ Below are some configurable variables for the OpenArm robot description that all
 `display_openarm.launch.py` passes only `arm_type`, `robot_preset`, `collapse_internal_empty_links` and `emit_grasp_frame` to the v2.0 xacro.
 Pass the other arguments to `xacro` directly.
 
-### v1.0 Arguments
+### v1.0 Arguments {/* #v10-arguments */}
 
 | Argument | Default | Description |
 |---|---|---|
@@ -262,7 +262,7 @@ Pass the other arguments to `xacro` directly.
 | `left_can_interface` | `can1` | CAN interface for left arm |
 | `right_can_interface` | `can0` | CAN interface for right arm |
 
-### v1.0 Positioning Arguments
+### v1.0 Positioning Arguments {/* #v10-positioning-arguments */}
 
 | Argument | Default | Description |
 |---|---|---|
@@ -276,7 +276,7 @@ Pass the other arguments to `xacro` directly.
 
 ---
 
-## Running Multiple Robots with ROS Namespaces and ROS_DOMAIN_ID
+## Running Multiple Robots with ROS Namespaces and ROS_DOMAIN_ID {/* #running-multiple-robots-with-ros-namespaces-and-ros_domain_id */}
 
 When running multiple instances of OpenArm, one option is to namespace arms to control multiple sets of arms with one device.
 

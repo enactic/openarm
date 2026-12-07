@@ -7,7 +7,7 @@ import TOCInline from '@theme/TOCInline';
 
 # OpenArm CAN Library
 
-## Overview
+## Overview {/* #overview */}
 
 The [OpenArm CAN](https://github.com/enactic/openarm_can/) Library serves as the primary communication bridge between high-level OpenArm control applications and low-level motor protocols.
 It abstracts CAN bus communication via utilizing Linux's SocketCAN interface, providing an API for motor control and state monitoring. The library allows extensibility for various CAN devices beyond motors.
@@ -15,7 +15,7 @@ It abstracts CAN bus communication via utilizing Linux's SocketCAN interface, pr
 SocketCAN is Linux's implementation of the CAN (Controller Area Network) protocol stack, providing a socket-based interface for CAN communication.
 For detailed setup instructions including CAN interface configuration, library build, and verification steps, see [Setup Guide](../../setup/openarm-setup/index.md).
 
-## Table of Contents
+## Table of Contents {/* #table-of-contents */}
 
 <TOCInline
   toc={toc.filter(({ value }) => !['Overview', 'Table of Contents'].includes(value))}
@@ -24,7 +24,7 @@ For detailed setup instructions including CAN interface configuration, library b
 
 ---
 
-## 1. CAN/Socket Library Overview
+## 1. CAN/Socket Library Overview {/* #1-cansocket-library-overview */}
 
 The OpenArm CAN library is organized in a three-layer architecture. Mostly only using can/socket should suffices.
 
@@ -45,7 +45,7 @@ canbus (Low-level CAN Communication)
 └── CANDevice (Generic CAN device)
 ```
 
-### Key Classes
+### Key Classes {/* #key-classes */}
 
 **OpenArm**: Main interface managing CAN socket and motor components. Provides global operations across all connected motors.
 
@@ -58,14 +58,14 @@ canbus (Low-level CAN Communication)
 - Individual control (`mit_control_one()`, `refresh_one()`)
 - Parameter queries (`query_param_all()`)
 
-### Motor Control
+### Motor Control {/* #motor-control */}
 
 All motor control uses **Damiao Motor protocol** with MIT control mode:
 - **MITParam**: `{kp, kd, q, dq, tau}` for position/velocity/torque control
 - **State feedback**: Position, velocity, torque, and temperature monitoring
 - **Callback modes**: `STATE` for control responses, `PARAM` for parameter queries
 
-### Usage Pattern
+### Usage Pattern {/* #usage-pattern */}
 
 1. **Initialize** OpenArm with CAN interface
 2. **Register** motor devices with type and CAN IDs
@@ -75,15 +75,15 @@ All motor control uses **Damiao Motor protocol** with MIT control mode:
 
 ---
 
-## 2. Usage Examples
+## 2. Usage Examples {/* #2-usage-examples */}
 
-### Demo Overview
+### Demo Overview {/* #demo-overview */}
 
 The demo (`openarm_can/examples/demo.cpp`) demonstrates the complete OpenArm API workflow, from initialization to motor control. This comprehensive example serves as a practical guide for integrating the OpenArm CAN library into your own applications.
 
-### Step-by-Step Breakdown
+### Step-by-Step Breakdown {/* #step-by-step-breakdown */}
 
-#### 1. Initialization
+#### 1. Initialization {/* #1-initialization */}
 
 The first step involves creating the OpenArm instance and registering all motor devices with their corresponding CAN IDs and types.
 
@@ -108,7 +108,7 @@ openarm.init_gripper_motor(openarm::damiao_motor::MotorType::DM4310, 0x08, 0x18)
 ```
 
 
-#### 2. Motor Parameter Query and Status Check
+#### 2. Motor Parameter Query and Status Check {/* #2-motor-parameter-query-and-status-check */}
 
 This section demonstrates how to enable motors and query their internal parameters, such as motor IDs, to verify proper communication.
 Switch callback mode properly to parse the received frames.
@@ -139,11 +139,11 @@ for (const auto& motor : openarm.get_arm().get_motors()) {
 ```
 
 
-#### 3. OpenArm Control
+#### 3. OpenArm Control {/* #3-openarm-control */}
 
 This section demonstrates the different control modes available for both arm and gripper components.
 
-##### 3.1 Arm Control
+##### 3.1 Arm Control {/* #31-arm-control */}
 
 This subsection demonstrates coordinated control of multiple arm motors using different control modes.
 
@@ -166,7 +166,7 @@ openarm.get_arm().mit_control_all({
 openarm.recv_all(500);
 ```
 
-##### 3.2 Gripper Control
+##### 3.2 Gripper Control {/* #32-gripper-control */}
 
 The gripper component provides high-level commands for common gripper operations.
 
@@ -176,7 +176,7 @@ openarm.get_gripper().open(); // Use close() or directly sending MIT commands
 openarm.recv_all(1000);
 ```
 
-#### 4. Real-time Monitoring
+#### 4. Real-time Monitoring {/* #4-real-time-monitoring */}
 
 This example shows how to continuously query motor states in a control loop.
 
@@ -203,7 +203,7 @@ for (int i = 0; i < 10; i++) {
 
 ```
 
-### Key Points
+### Key Points {/* #key-points */}
 
 1. **Callback Mode Management**: Use `STATE` mode when receiving frames from motor control calls, and `PARAM` mode when receiving frames from motor parameter query calls.
 2. **Response Processing**: Always call `recv_all(timeout_us)` after commands. Adjust the time span properly.
@@ -211,9 +211,9 @@ for (int i = 0; i < 10; i++) {
 
 ---
 
-## 3. Advanced Control
+## 3. Advanced Control {/* #3-advanced-control */}
 
-### Tuning Timeout for Optimal Control Cycle
+### Tuning Timeout for Optimal Control Cycle {/* #tuning-timeout-for-optimal-control-cycle */}
 
 One can tune the timeout for receiving CAN frames in `openarm_can/can/socket/openarm.cpp` within the `recv_all` function, specifically at the call to `is_data_available(timeout_in_us)`.
 Adjusting this timeout is crucial for achieving optimal control cycle performance.

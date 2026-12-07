@@ -7,7 +7,7 @@ import BlockImage from '@site/src/components/BlockImage';
 
 # OpenArm KER Setup
 
-## For makers
+## For makers {/* #for-makers */}
 
 Both the M5Stack firmware and encoder module firmware are in the same repository. You can find them here:
 
@@ -20,17 +20,17 @@ git clone https://github.com/enactic/openarm_ker_firmware
 cd openarm_ker_firmware
 ```
 
-### How to write M5Stack firmware
+### How to write M5Stack firmware {/* #how-to-write-m5stack-firmware */}
 
-#### Link to the repository
+#### Link to the repository {/* #link-to-the-repository */}
 
 [OpenArm KER M5Stack firmware](https://github.com/enactic/openarm_ker_firmware/tree/main/M5)
 
-#### Setup
+#### Setup {/* #setup */}
 
-##### 1. Connect the USB cable to the M5Stack and your PC.
+##### 1. Connect the USB cable to the M5Stack and your PC. {/* #1-connect-the-usb-cable-to-the-m5stack-and-your-pc */}
 
-##### 2. Set up udev rules for flashing the firmware. Please run the following command in your terminal.
+##### 2. Set up udev rules for flashing the firmware. Please run the following command in your terminal. {/* #2-set-up-udev-rules-for-flashing-the-firmware-please-run-the-following-command-in-your-terminal */}
 
 Set up for normal use (you can skip this if you already set up the udev rules for the KER CLI)
 
@@ -56,7 +56,7 @@ lsusb | grep 303a
 
 `303a:4002` should appear in the output.
 
-##### 3. PlatformIO project setup
+##### 3. PlatformIO project setup {/* #3-platformio-project-setup */}
 
 ```bash
 cd M5
@@ -65,7 +65,7 @@ source .venv/bin/activate
 uv pip install platformio
 ```
 
-##### 4. Flash firmware
+##### 4. Flash firmware {/* #4-flash-firmware */}
 
 Put M5Stack into boot mode (hold RST 3 seconds until green LED lights up), then:
 
@@ -75,13 +75,13 @@ pio run -e usb --target upload
 
 Press RST once to reboot.
 
-#### Zero position calibration
+#### Zero position calibration {/* #zero-position-calibration */}
 
 If the zero position has not been written to the KER, please refer to the following guide:
 
 [Calibration workflow](/hardware/openarm-ker/calibration-workflow)
 
-### How to write to encoder module
+### How to write to encoder module {/* #how-to-write-to-encoder-module */}
 For this part, you need a USB-serial UPDI programmer (Adafruit UPDI Friend, serialUPDI). It appears as e.g. `/dev/ttyUSB0` (CH340E).
 
 For example,
@@ -93,15 +93,15 @@ For example,
 
 The standard version is enough for normal use; the HV version is handy if you ever need to recover a bricked chip.
 
-#### Link to the repository
+#### Link to the repository {/* #link-to-the-repository-1 */}
 
 [Encoder module firmware](https://github.com/enactic/openarm_ker_firmware/tree/main/encoder)
 
-#### Connection
+#### Connection {/* #connection */}
 
 PC → (USB) → USB-serial UPDI programmer → (UPDI) → encoder module
 
-#### Setup
+#### Setup {/* #setup-1 */}
 
 Set up the PlatformIO project the same way as the M5 firmware section above.
 
@@ -112,7 +112,7 @@ source .venv/bin/activate
 uv pip install platformio
 ```
 
-#### udev (or add user to dialout group)
+#### udev (or add user to dialout group) {/* #udev-or-add-user-to-dialout-group */}
 Add udev rules for the encoder module. Please run the following command in your terminal.
 ```bash
 echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE="0666"' | sudo tee /etc/udev/rules.d/99-serialwriter.rules
@@ -124,7 +124,7 @@ or you can add the user to the dialout group to access the serial port without s
 sudo usermod -aG dialout $USER
 ```
 
-#### Flash firmware through the USB-serial UPDI programmer
+#### Flash firmware through the USB-serial UPDI programmer {/* #flash-firmware-through-the-usb-serial-updi-programmer */}
 After that you can write the firmware to the encoder module with the following command.
 
 Ensure that the USB-serial UPDI programmer is connected to the encoder module and the PC.
@@ -146,7 +146,7 @@ IDs are assigned as follows.
 
 <BlockImage src="setup/ker-setup/encoder-id.png" alt="Encoder IDs" width="90%" />
 
-### Optional
+### Optional {/* #optional */}
 While the foot pedal is currently the officially supported interface for controlling data collection states, you may encounter cases where you need an interface directly on the hand/gripper section of the leader arm.
 
 For instance, if your workflow requires complex menu navigation.

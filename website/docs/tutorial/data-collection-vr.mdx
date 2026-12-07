@@ -9,9 +9,9 @@ import BlockImage from '@site/src/components/BlockImage';
 
 # Data collection with VR teleoperation
 
-## VR setup
+## VR setup {/* #vr-setup */}
 
-### One time setup for VR teleoperation
+### One time setup for VR teleoperation {/* #one-time-setup-for-vr-teleoperation */}
 
 Create a [Meta Quest Developer account](https://developers.meta.com/horizon/) and install [Meta Quest Developer Hub](https://developers.meta.com/horizon/documentation/unity/ts-mqdh/).
 
@@ -19,7 +19,7 @@ Download the [teleoperation APK](https://drive.google.com/file/d/1lLDuoQAcl3YBKP
 
 Sideload the APK onto your Quest 3 via Developer Hub.
 
-### Per-session setup
+### Per-session setup {/* #per-session-setup */}
 
 1. Put on the headset and launch the teleoperation app. After the app is launched, you should see the following screen in the headset.
    <BlockImage src="tutorial/data-collection-vr/in-vr-default.jpg" alt="Quest headset" width="90%" />
@@ -47,19 +47,19 @@ Sideload the APK onto your Quest 3 via Developer Hub.
 6. Take off the headset and hang it around your neck — you will operate with the controllers while the headset rests there.
    <BlockImage src="tutorial/data-collection-vr/how-to-wear-headset.png" alt="Headset around neck" width="90%" />
 
-## Data collection in MuJoCo environment
+## Data collection in MuJoCo environment {/* #data-collection-in-mujoco-environment */}
 
 Even if you don't have the physical robot, you can still go through the data collection process using the MuJoCo environment.
 This will allow you to understand the data collection process and the data format before collecting the data on the real robot.
 Also, this section is useful for testing your VR teleoperation setup and to make sure that everything is working properly before collecting the data on the real robot.
 
-### Setup for MuJoCo environment
+### Setup for MuJoCo environment {/* #setup-for-mujoco-environment */}
 
 Install the data collection software as described in [Installing the data collection software](./setup.mdx#installing-the-data-collection-software).
 
 If you have already cloned `dora-openarm-data-collection` without `--recurse-submodules`, run `git submodule update --init --recursive` in the repository to fetch the nodes.
 
-### Teleoperation in MuJoCo environment
+### Teleoperation in MuJoCo environment {/* #teleoperation-in-mujoco-environment */}
 
 Run the following command in the `dora-openarm-data-collection` directory with the virtual environment activated.
 
@@ -76,7 +76,7 @@ Open `http://localhost:8000` in your Web browser to check the data collection st
 
 left: MuJoCo environment, right: data collection web UI
 
-### How to control data collection with VR controllers
+### How to control data collection with VR controllers {/* #how-to-control-data-collection-with-vr-controllers */}
 
 You can use button A and B on the right VR controller to control the data collection.
 
@@ -99,7 +99,7 @@ If you fail the task, press the B button to stop recording and mark the episode 
 * **A** : mark as success
 * **B** : mark as failure
 
-### Check the collected data
+### Check the collected data {/* #check-the-collected-data */}
 
 The collected data is stored in `data/vr-mujoco` by default.
 If you want to change the data path, change the value of `DIRECTORY` of the `recorder` node in `dataflow.yaml`.
@@ -117,7 +117,7 @@ After finishing the data collection, you can check the collected data in the spe
 
 If you don't have the real robot, skip the next section and move to the dataset format conversion section to convert the collected data to the LeRobot dataset format for training the policy.
 
-## Data collection on the real robot (Cell)
+## Data collection on the real robot (Cell) {/* #data-collection-on-the-real-robot-cell */}
 
 :::info
 If you have the **OpenArm 2.0 alone without the cell**, use `ROBOT=pedestal` instead of `ROBOT=cell` in the following command. It doesn't need the lifter and the cameras, and only collects action and state data. The collected data is stored in `data/vr-pedestal` by default.
@@ -125,7 +125,7 @@ If you have the **OpenArm 2.0 alone without the cell**, use `ROBOT=pedestal` ins
 
 First, make sure that the CAN interface is up and running and the cameras are set up properly, VR teleoperation is working. Then, run the following command to start the data collection.
 
-### Start data collection
+### Start data collection {/* #start-data-collection */}
 
 ```bash
 LEADER=vr ROBOT=cell scripts/dora-envsubst run dataflow.yaml --uv

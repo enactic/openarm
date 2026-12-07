@@ -9,7 +9,7 @@ import GitHubIssues from '@site/src/components/GitHubIssues';
 
 We welcome contributions from researchers, developers, makers, and enthusiasts at all levels! Whether you're sharing ideas, picking up tasks, or collaborating on projects, there's a place for you in the OpenArm community.
 
-## 💡 GitHub Issues - Our Idea Pool
+## 💡 GitHub Issues - Our Idea Pool {/* #-github-issues---our-idea-pool */}
 
 Report feature requests and bugs to the appropriate repository in the [enactic organization](https://github.com/enactic). If you have new project ideas or you're not sure which repository is the right place, [enactic/openarm](https://github.com/enactic/openarm) is a good default:
 
@@ -23,7 +23,7 @@ Report feature requests and bugs to the appropriate repository in the [enactic o
   <p><strong>🔧 Unassigned issues = Open for pickup!</strong> Browse our issues and self-assign anything that interests you. No need to ask for permission, just start working and share your progress along the way in the comments!</p>
 </div>
 
-### Submit Issues For:
+### Submit Issues For: {/* #submit-issues-for */}
 - 💡 Project ideas and feature requests
 - 🐛 Bug reports and technical issues
 - 🗣️ Community discussions and feedback
@@ -41,7 +41,7 @@ Report feature requests and bugs to the appropriate repository in the [enactic o
   }}>🙌 Submit or Pick Up Issues</a>
 </div>
 
-## 💬 Discord - Connect & Collaborate
+## 💬 Discord - Connect & Collaborate {/* #-discord---connect--collaborate */}
 
 Join our Discord to find collaborators, share what you're building, and integrate projects together.
 
@@ -65,7 +65,7 @@ Join our Discord to find collaborators, share what you're building, and integrat
     fontWeight: 'bold'
   }}>💬 Join Discord Community</a>
 </div>
-## 🔧 Contributing Code & Fixes
+## 🔧 Contributing Code & Fixes {/* #-contributing-code--fixes */}
 
 **Ready to submit your work?** We'd love to review your pull requests!
 

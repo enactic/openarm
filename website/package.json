@@ -11,7 +11,7 @@
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
+    "write-heading-ids": "docusaurus write-heading-ids . docs --syntax mdx-comment",
     "fetch-popular-issues": "./scripts/fetch-popular-issues.sh",
     "typecheck": "tsc",
     "lint": "eslint . --ext .ts,.tsx",

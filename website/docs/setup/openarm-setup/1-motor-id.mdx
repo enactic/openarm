@@ -32,7 +32,7 @@ Excerpted from: https://wiki.seeedstudio.com/damiao_series/
 Motor ID configuration can also be accomplished via direct CAN frame transmission if you know the existing ID (usually 0x01), however this approach is not included in this tutorial.
 :::
 
-## Install Damiao Debugging Tools
+## Install Damiao Debugging Tools {/* #install-damiao-debugging-tools */}
 
 In Windows: Download the [Damiao Debugging Tools](https://files.seeedstudio.com/wiki/robotics/Actuator/damiao/Debugging_Tools_v.1.6.8.8.exe)
 
@@ -58,7 +58,7 @@ Running it should open a window like so:
 
 ---
 
-## Using the Software
+## Using the Software {/* #using-the-software */}
 
 The tool is used for:
 
@@ -70,7 +70,7 @@ The tool is used for:
 You might want to connect all the hardware components first using the reference below: [Hardware Setup →](#hardware-setup)
 :::
 
-### Open the Port
+### Open the Port {/* #open-the-port */}
 
 :::warning
 * The Damiao Debugging Tool communicates via **serial (UART)**, not CAN.
@@ -85,7 +85,7 @@ You can see the motor info on initial boot:
 
 <BlockImage src="software/setup/damiao-debugging-tools-motor-info.png" alt="Damiao Debugging Tools motor info" width="35%" />
 
-### Configure Motor IDs
+### Configure Motor IDs {/* #configure-motor-ids */}
 
 1. Click **ReadParam** to pull parameters from the motor.
 2. In the ID table above, choose the correct Sender and Master ID.
@@ -101,15 +101,15 @@ Configure Damiao motor IDs before running any code on the arm.
 
 ---
 
-## Testing
+## Testing {/* #testing */}
 
-### Simple Calibration
+### Simple Calibration {/* #simple-calibration */}
 
 Hit calibrate, and the motor should start moving. You don't have to save the results, but the identified parameters can be informative.
 
 <BlockImage src="software/setup/damiao-debugging-tools-calibrate.png" alt="Damiao Debugging Tools calibrate" width="20%" />
 
-### Advanced Testing
+### Advanced Testing {/* #advanced-testing */}
 
 In the Test tab:
 
@@ -128,14 +128,14 @@ Simply clicking Stop will hard stop the motors, only do in case of emergency.
 
 [//]: # (maybe add img here)
 
-### Trouble Shooting
+### Trouble Shooting {/* #trouble-shooting */}
 
 * If the motor starts but fails to rotate: Check the current provided and compare if you're supplying enough with this [table below](#recommended-currents)
 * For CANable devices, check whether the 120Ω termination is enabled.
 
 ---
 
-## Hardware Setup
+## Hardware Setup {/* #hardware-setup */}
 
 <BlockImage src="software/setup/hardware-setup.png" alt="Hardware setup" width="95%" />
 <br/>
@@ -164,7 +164,7 @@ For CANable devices, enable the 120R termination.
 <BlockImage src="software/setup/hardware-setup-120r-termination.jpg" alt="120R termination" width="75%" />
 :::
 
-### Recommended Currents:
+### Recommended Currents: {/* #recommended-currents */}
 
 Current Table For Calibrating and Testing @ 24V:
 | Motor     | Minimum Current | Recommended Current |

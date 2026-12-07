@@ -13,14 +13,14 @@ import BlockImage from '@site/src/components/BlockImage';
 - ✅ Basic communication tested (Step 3)
 :::
 
-## Overview
+## Overview {/* #overview */}
 
 We now need to complete the motor setup process. This involves three key tasks:
 1. [Set Motor Baudrate](#step-1-set-motor-baudrate)
 2. [Set Zero Position](#step-2-zero-position-calibration)
 3. [Verify Motor Communication](#step-3-verify-motor-communication)
 
-## Step 1: Set Motor Baudrate
+## Step 1: Set Motor Baudrate {/* #step-1-set-motor-baudrate */}
 
 :::warning
 Motor parameters has a 10000 time write limits, it should not be run frequently in scripts.
@@ -42,7 +42,7 @@ openarm-can-cli -i can0 change_baud -b 5000000 -c 1 --save
 ```
 
 
-## Step 2: Zero Position Calibration
+## Step 2: Zero Position Calibration {/* #step-2-zero-position-calibration */}
 
 :::info
 Physically position the arms to roughly match the zero position shown below before running calibration.
@@ -98,7 +98,7 @@ openarm-can-zero-position-calibration --canport can3 --arm-side left_arm
   />
 </div>
 
-### Zero Position Calibration in OpenArm Cell
+### Zero Position Calibration in OpenArm Cell {/* #zero-position-calibration-in-openarm-cell */}
 
 If the arm is mounted in [OpenArm Cell](../../hardware/openarm-cell/general.mdx), use `openarm-can-calibration-in-cell` instead.
 The arm can run the calibration only when the lifter of OpenArm Cell is at the top.
@@ -115,7 +115,7 @@ openarm-can-calibration-in-cell --arm-side left_arm
 The lifter is connected to `can2` by default. Use `--lifter-canport` to change it.
 If OpenArm Cell shuts off during the calibration, see [the FAQ](../../faq/index.md#openarm-cell-shuts-off-during-zero-position-calibration).
 
-## Step 3: Verify Motor Communication
+## Step 3: Verify Motor Communication {/* #step-3-verify-motor-communication */}
 
 Run the monitor command to check motor status. Replace `1,2,3...` with your motor IDs.
 
@@ -145,7 +145,7 @@ It is important to get the motor communication working before running the demo.
 It is important to get the openarm-can-motor-check working before running the demo.
 :::
 
-## Troubleshooting
+## Troubleshooting {/* #troubleshooting */}
 - Check CAN interface is UP
 - Verify motor is physically connected and powered, set with the correct ID
 - Verify can connection is stable (important!)

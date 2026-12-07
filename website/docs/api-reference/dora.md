@@ -4,7 +4,7 @@ description: ...
 sidebar_position: 5
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 These are the Dora nodes that make up the OpenArm ecosystem. Each node is an
 independent Python process; they communicate by passing Arrow arrays over [Dora](https://dora-rs.ai/)
@@ -18,7 +18,7 @@ Below is a list of nodes we currently use.
 
 ---
 
-### Robot Control
+### Robot Control {/* #robot-control */}
 
 | Node | Description |
 |------|-------------|
@@ -28,7 +28,7 @@ Below is a list of nodes we currently use.
 | [dora-openarm-kinematics](https://github.com/enactic/dora-openarm-kinematics) | Computes kinematics based on OpenArm 2.0 |
 
 
-### Data Collection
+### Data Collection {/* #data-collection */}
 
 | Node | Description |
 |------|-------------|
@@ -37,13 +37,13 @@ Below is a list of nodes we currently use.
 | [dora-openarm-dataset-recorder](https://github.com/enactic/dora-openarm-dataset-recorder) | Writes one episode file per recording |
 | [dora-opencv-image-splitter](https://github.com/enactic/dora-opencv-image-splitter) | Splits an image into sub-images (vertical/horizontal/bbox) |
 
-### Bridging Nodes
+### Bridging Nodes {/* #bridging-nodes */}
 
 | Node | Description |
 |------|-------------|
 | [dora-openarm-mujoco](https://github.com/enactic/dora-openarm-mujoco) | Simulates the OpenArm bimanual in MuJoCo |
 
-### Inference / Policy
+### Inference / Policy {/* #inference--policy */}
 
 | Node | Description |
 |------|-------------|
@@ -53,13 +53,13 @@ Below is a list of nodes we currently use.
 | [dora-openarm-local-policy-server](https://github.com/enactic/dora-openarm-local-policy-server) | Bridges dora to an external model process over a UNIX socket (`$SOCKET`) |
 | [dora-openarm-docker-policy-server](https://github.com/enactic/dora-openarm-docker-policy-server) | Launches and bridges to a policy server Docker container (`$IMAGE`) |
 
-### Utilities
+### Utilities {/* #utilities */}
 
 | Node | Description |
 |------|-------------|
 | [dora-openarm-quitter](https://github.com/enactic/dora-openarm-quitter) | Passes through any data topic; stops the dataflow when `command` is `quit` |
 
-### Testing / Mock Nodes
+### Testing / Mock Nodes {/* #testing--mock-nodes */}
 
 Drop-in replacements that emit plausible data without physical hardware. Useful
 for CI and dataflow development.

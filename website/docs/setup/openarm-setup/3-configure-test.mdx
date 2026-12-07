@@ -7,13 +7,13 @@ sidebar_position: 4
 
 Before running the full demo, let's perform a quick sanity check to verify that your CAN interface can communicate with the motors.
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 
 Ensure you have completed all previous steps:
 - ✅ Motor IDs are configured (Step 1)
 - ✅ CAN interface is set up and running (Step 2)
 
-## Quick Sanity Check
+## Quick Sanity Check {/* #quick-sanity-check */}
 
 This test will verify basic communication with motor #1 using a simple CAN commands.
 Open two terminal windows:
@@ -35,7 +35,7 @@ cansend can0 001#FFFFFFFFFFFFFFFC
 - `001` = Motor #1 CAN ID (0x01)
 - `FFFFFFFFFFFFFFFC` = Motor enable command
 
-### Expected Results
+### Expected Results {/* #expected-results */}
 
 If everything is working correctly, Motor #1 LED should turn **green** (indicating CAN communication active)
 Congratulations!! If the motor baudrate is already set to the same mode as the interface, you will get response in terminal where:
@@ -52,7 +52,7 @@ If the response frames are not showing, don't worry we will guide you to change 
 
 If you have multiple motors configured, test each one.
 
-### Disable Motors
+### Disable Motors {/* #disable-motors */}
 
 After testing, disable the motors:
 
@@ -62,7 +62,7 @@ cansend can0 001#FFFFFFFFFFFFFFFD
 ...
 ```
 
-## Troubleshooting
+## Troubleshooting {/* #troubleshooting */}
 
 **No LED change:**
 - Verify motor is powered (24V supply connected)
@@ -75,7 +75,7 @@ cansend can0 001#FFFFFFFFFFFFFFFD
 - Verify no other devices are using conflicting IDs
 
 
-## What's Next
+## What's Next {/* #whats-next */}
 
 If this sanity check passes, The basic CAN sending is working.
 Beyond this point, the steps are not necessary for everyone.
