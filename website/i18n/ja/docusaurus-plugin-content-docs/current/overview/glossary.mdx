@@ -1,0 +1,64 @@
+---
+title: Glossary
+sidebar_position: 5
+---
+
+# Glossary
+
+This page explains the terms used in the OpenArm docs for people who are new to robotics or physical AI. Each entry is a short explanation. Follow the links for details.
+
+## Robot and hardware {/* #robot-and-hardware */}
+
+### Backdrivability {/* #backdrivability */}
+
+How easily a joint moves when something pushes the arm. A backdrivable arm gives way when it hits a person or an object. OpenArm has high backdrivability, which makes it suitable for [bilateral control](#bilateral-control).
+
+### Compliance {/* #compliance */}
+
+How much an arm gives way when a force is applied to it. An arm with high compliance is safer when it touches people and objects. Not to be confused with legal compliance.
+
+### DOF {/* #dof */}
+
+Degrees of freedom: the number of independent ways that a robot can move. Each rotating joint adds one DOF. OpenArm 2.0 has 7 DOF per arm (joints J1 to J7), and the gripper adds one more. A human arm is often described as having 7 DOF, too.
+
+### Payload {/* #payload */}
+
+The weight that an arm can carry. The payload includes the end-effector, so a heavier gripper leaves less for the object. OpenArm 2.0 has a nominal payload of 4.1 kg (held for 1 minute in the worst posture) and a peak payload of 6.0 kg (moved for 3 seconds and held for 1 second). See [Payload definition](../hardware/openarm-2.0/general.mdx#payload-definition).
+
+### QDD {/* #qdd */}
+
+Quasi-direct drive: a motor with a gearbox of a low reduction ratio. The low ratio keeps the joint [backdrivable](#backdrivability) while the gearbox adds torque. In OpenArm 2.0, J1 and J2 use the DM-J8009P-2EC (9:1), and J5 to J7 and the gripper (J8) use the DM-J4310-2EC V1.1 (10:1). J3 and J4 use the DM-J4340 series (40:1), which isn't QDD but balances a high payload with a compact size. See [Motors](../hardware/openarm-2.0/motor.mdx).
+
+## Teleoperation and data collection {/* #teleoperation-and-data-collection */}
+
+### Bilateral control {/* #bilateral-control */}
+
+Teleoperation with force feedback in both directions: the operator feels what the follower touches. It helps with contact-rich tasks. See [Bilateral Control](../teleop/leader-follower/index.mdx#bilateral-control).
+
+### Episode {/* #episode */}
+
+One recorded demonstration of a task, from start to end. A dataset stores each episode in its own directory. See [OpenArm Dataset](../dataset/dataset.mdx).
+
+### KER {/* #ker */}
+
+Kinematic Equivalent Replica: a motorless [leader](#leader-and-follower) arm for OpenArm 2.0. It has the same joint structure as OpenArm 2.0 with link lengths scaled to 70%, so its joint angles map 1:1 to OpenArm 2.0. See [OpenArm KER](../hardware/openarm-ker/general.mdx).
+
+### Leader and follower {/* #leader-and-follower */}
+
+In teleoperation, the operator moves the leader, and the follower arm copies its motion. In OpenArm, the follower is an OpenArm arm, and the leader is a teleoperation device such as [OpenArm KER](#ker), a VR headset or another OpenArm arm. See [Leader-Follower Teleoperation](../teleop/leader-follower/index.mdx) and [the data collection setup](../tutorial/setup.mdx).
+
+### Unilateral control {/* #unilateral-control */}
+
+Teleoperation in one direction: the leader sends position commands to the follower, but no force comes back. It is simple and robust, but the operator can't feel contact. See [Unilateral Control](../teleop/leader-follower/index.mdx#unilateral-control).
+
+## Learning and evaluation {/* #learning-and-evaluation */}
+
+### Policy {/* #policy */}
+
+An AI model that decides the next action of the robot from what it observes, such as camera images and joint states. A policy is trained on recorded [episodes](#episode) and then runs on the robot. See [Inference](../tutorial/inference.mdx).
+
+## Setup {/* #setup */}
+
+### Zero position {/* #zero-position */}
+
+The position where the angle of each joint is 0. The software measures every joint angle from it, so it must be set correctly before the arm moves. See [Zero Position Calibration](../setup/openarm-setup/4-motor-config.mdx#step-2-zero-position-calibration).
