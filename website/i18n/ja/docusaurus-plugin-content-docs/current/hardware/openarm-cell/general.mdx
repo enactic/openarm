@@ -1,0 +1,68 @@
+---
+title: General
+sidebar_position: 1
+---
+
+```mdx-code-block
+import BlockImage from '@site/src/components/BlockImage';
+```
+
+# General
+
+## Key features {/* #key-features */}
+
+OpenArm Cell is developed to provide a standardized benchmark for accurately comparing and evaluating the performance of robotic foundation models.
+By defining not only the robot arm itself, but also all other elements that affect training and inference—including lighting, cameras, and calibration procedures—as part of a unified system, OpenArm Cell improves the reproducibility of model performance evaluation.
+
+<BlockImage src="hardware/openarm-cell/general/openarm-cell.png" alt="OpenArm Cell" />
+
+## Manufacturing Information {/* #manufacturing-information */}
+
+<div style={{padding: '20px', border: '2px solid #e1e8ed', borderRadius: '8px', textAlign: 'center'}}>
+  <h3>📁 3DCAD and BOM</h3>
+  <div>
+    3D CAD data required for manufacturing and customization,
+    along with a bill of materials (BOM) containing purchasing information for each component.
+  </div>
+  <a href="https://drive.google.com/drive/folders/1HzonRqvZ_1FZSTvcW09gT69bLr4alACN" style={{
+    display: 'inline-block',
+    padding: '10px 20px',
+    backgroundColor: '#007acc',
+    color: 'white',
+    textDecoration: 'none',
+    borderRadius: '5px',
+    fontWeight: 'bold'
+  }}>View Drive</a>
+</div>
+
+## General Dimensions {/* #general-dimensions */}
+
+OpenArm Cell incorporates the manufacturing concept of a "cell" into the design philosophy of OpenArm, using widely available off-the-shelf components from companies such as MISUMI to construct the enclosure and power system.
+This approach provides a robust operating environment capable of withstanding repetitive task execution while maintaining excellent maintainability and component availability.
+
+The system also features a vertically adjustable Z-axis, enabling flexible task execution that can adapt to different workpiece heights and layouts.
+
+<BlockImage src="hardware/openarm-cell/general/dimensions.png" alt="OpenArm Cell Dimensions" />
+
+:::warning
+
+Please ensure that the available electrical capacity and floor load capacity at the installation site are sufficient for the number of OpenArm Cell units to be deployed.
+As a general reference, each OpenArm Cell weighs approximately 100 kg and consumes approximately 480 W, plus the power required by the installed PC.
+Actual weight and power consumption may vary depending on the specific equipment configuration.
+
+:::
+
+:::warning
+
+Please verify in advance that all access routes from the building entrance to the installation location—including door widths and heights, as well as elevator dimensions—provide adequate clearance for physical transport and installation.
+
+:::
+
+## Operational Support Features {/* #operational-support-features */}
+
+### Reach-In Stop {/* #reach-in-stop */}
+
+OpenArm Cell is equipped with an intrusion detection system based on area sensors.
+It detects unexpected entry into the workspace during operation and automatically shuts off power, helping to ensure the safe and reliable management of the experimental environment.
+
+<BlockImage src="hardware/openarm-cell/general/reach-in-stop.gif" alt="OpenArm Cell Reach-In Stop" width="90%" />
