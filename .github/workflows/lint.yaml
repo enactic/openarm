@@ -45,3 +45,5 @@ jobs:
             echo "::error::Some headings in website/docs/ have no explicit ID. Run 'npm run write-heading-ids' in website/ and commit the result."
             exit 1
           fi
+      - name: Check translations
+        run: npm run i18n -- check
