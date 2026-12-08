@@ -38,6 +38,31 @@ npm run write-heading-ids
 
 CI fails if a heading has no ID.
 
+## Translations
+
+Following the [Docusaurus i18n tutorial](https://docusaurus.io/docs/i18n/tutorial), `i18n/<locale>/docusaurus-plugin-content-docs/current/` has a file for every file in `docs/`. `i18n/<locale>/sync.json` lists the translated files with the Git blob hash of the English file that each translation is based on. The other files are copies of the English files.
+
+You usually don't need to update the translated files when you change `docs/`. CI only warns about the files that are out of date, and the maintainers update them. The Website workflow updates the copies before building the site, so the site never has outdated copies. If you rename or remove a page or a heading ID that a translation links to, the build fails and you need to fix the link in the translation.
+
+`npm start` serves only English, but `npm run build` builds all locales. If it fails because of a link in `i18n/`, run `npm run i18n -- sync` first.
+
+The maintainers use the following commands. They process all locales, or only the locale given by `--locale <locale>`.
+
+```bash
+# Show the files that need work.
+npm run i18n -- check
+# Make the copies the same as the English files.
+npm run i18n -- sync
+# Show how the English file changed since its translation was updated.
+npm run i18n -- diff overview/index.mdx
+# After translating or updating a translation, record it.
+npm run i18n -- mark-translated overview/index.mdx
+```
+
+`sync` overwrites the files that `sync.json` doesn't list, so run `mark-translated` as soon as you translate a file.
+
+A translation must keep the code blocks, inline code, heading IDs, links, components, imports, numbers and untranslated front matter of the English file. `mark-translated` and CI check them.
+
 ## Pull request and preview
 
 You can enable preview on your fork by the following:

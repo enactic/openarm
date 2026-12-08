@@ -52,6 +52,11 @@ jobs:
             -e "s,url: '.*',url: 'https://${GITHUB_REPOSITORY_OWNER}.github.io/'," \
             -e "s,baseUrl: '/',baseUrl: '/${GITHUB_REPOSITORY_NAME}/'," \
             docusaurus.config.ts
+      - name: Sync translations
+        # Copies of English docs in i18n/ may be out of date. Update them so
+        # that renamed or removed English docs don't break the build.
+        run: |
+          npm run i18n -- sync
       - name: Build
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
