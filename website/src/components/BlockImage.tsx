@@ -25,7 +25,7 @@ export interface BlockImageProps {
 export default function BlockImage({ src, alt, width }: BlockImageProps): ReactNode {
   return (
     <img
-      src={require(`@site/static/img/${src}`).default}
+      src={require(`@site/assets/img/${src}`).default}
       alt={alt}
       style={{
         display: 'block',

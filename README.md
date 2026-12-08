@@ -2,7 +2,7 @@
 
 **OpenArm** is an open-source 7DOF humanoid arm designed for physical AI research and deployment in contact-rich environments. With high backdrivability and compliance, it is built with safe human-robot interaction in mind while delivering practical payload capabilities for real-world applications.
 
-<img alt="OpenArm in cell environment" src="website/static/img/hardware/openarm_and_cell.png" />
+<img alt="OpenArm in cell environment" src="website/assets/img/hardware/openarm_and_cell.png" />
 
 **OpenArm Cell** (on the right) is a standardized environment with unified background, lighting, and camera placement. Research performed using OpenArm can be reproduced around the world in consistent evaluation conditions, facilitating the global discussion on state of the art physical AI research.
 

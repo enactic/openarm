@@ -29,7 +29,7 @@ interface ModelProps {
 
 function Model({ href, label }: ModelProps) : ReactNode {
   if (!href.startsWith('http')) {
-    href = require(`@site/static/file/hardware/bill-of-materials/electrical/${href}`).default;
+    href = require(`@site/assets/file/hardware/bill-of-materials/electrical/${href}`).default;
   }
   return (
     <a

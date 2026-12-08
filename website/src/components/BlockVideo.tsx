@@ -30,7 +30,7 @@ export default function BlockVideo({ src, width }: BlockVideoProps): ReactNode {
         width: width,
       }}>
       <ReactPlayer
-        src={require(`@site/static/video/${src}`).default}
+        src={require(`@site/assets/video/${src}`).default}
         controls
         height='auto'
         width='100%'

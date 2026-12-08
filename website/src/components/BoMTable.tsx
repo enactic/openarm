@@ -64,7 +64,7 @@ export default function BoMTable<T extends BoMRecord>({
       case 'image':
         return component.image ? (
           <BoMPhoto
-            src={require(`@site/static/img/hardware/bom/${imageBasePath}/${component.image}`).default}
+            src={require(`@site/assets/img/hardware/bom/${imageBasePath}/${component.image}`).default}
             alt={component.name || ''}
           />
         ) : null;
