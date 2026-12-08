@@ -63,6 +63,8 @@ npm run i18n -- mark-translated overview/index.mdx
 
 `sync` overwrites the files that `sync.json` doesn't list, so run `mark-translated` as soon as you translate a file.
 
+[`i18n/ja/README.md`](i18n/ja/README.md) (in Japanese) describes how to translate into Japanese.
+
 A translation must keep the code blocks, inline code, heading IDs, links, components, imports, numbers and untranslated front matter of the English file. `mark-translated` and CI check them.
 
 ## Pull request and preview
