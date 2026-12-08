@@ -37,7 +37,7 @@ The default demo uses motors 0x01, 0x02, 0x07 (DM4310) on CAN0 with CANFD. If yo
 openarm-can-demo
 ```
 
-## What the Demo Does
+## What the Demo Does {/* #what-the-demo-does */}
 
 The demo program performs these operations:
 
@@ -53,7 +53,7 @@ The demo program performs these operations:
 
 Modify the configuration as needed for your setup.
 
-## Expected Output
+## Expected Output {/* #expected-output */}
 
 You should see output similar to:
 
@@ -78,9 +78,9 @@ Gripper Motor: 8 position: 0.789
 ...
 ```
 
-## Configure the Demo
+## Configure the Demo {/* #configure-the-demo */}
 
-### Prerequisites
+### Prerequisites {/* #prerequisites */}
 
 Before proceeding, ensure you have the required system:
 
@@ -88,7 +88,7 @@ Before proceeding, ensure you have the required system:
 - CMake 3.22+
 - C++17 compiler
 
-### Download the CAN Library
+### Download the CAN Library {/* #download-the-can-library */}
 
 ```bash
 wget https://github.com/enactic/openarm_can/releases/download/{{OPENARM_CAN_VERSION}}/openarm-can-{{OPENARM_CAN_VERSION}}.tar.gz
@@ -96,7 +96,7 @@ tar xf openarm-can-{{OPENARM_CAN_VERSION}}.tar.gz
 cd openarm-can-{{OPENARM_CAN_VERSION}}
 ```
 
-### Configure the Demo
+### Configure the Demo {/* #configure-the-demo-1 */}
 
 Configured with your specific motor setup by editing `examples/demo.cpp` and build if needed.
 Find and update these sections to match your motor setup:
@@ -142,7 +142,7 @@ If you have a gripper, update the gripper configuration. Otherwise, remove all c
 openarm.init_gripper_motor(openarm::damiao_motor::MotorType::DM4310, 0x08, 0x18);
 ```
 
-### Build the Demo
+### Build the Demo {/* #build-the-demo */}
 
 After modifying the configuration, build the demo:
 
@@ -151,20 +151,20 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --target openarm-can-demo
 ```
 
-### Run the Demo
+### Run the Demo {/* #run-the-demo */}
 
 ```bash
 build/openarm-can-demo
 ```
 
-## Troubleshooting
+## Troubleshooting {/* #troubleshooting */}
 
 - Use `candump` to monitor CAN communication
 - Verify motor power supply (24V)
 - Check cable connections (especially for daisy-chained setups)
 
 
-## What's Next
+## What's Next {/* #whats-next */}
 
 Congrats! You have completed the basic setup.
 If the demo runs successfully, you can now develop custom applications using the OpenArm API or try ROS2 integration.

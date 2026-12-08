@@ -9,19 +9,19 @@ import BlockImage from '@site/src/components/BlockImage';
 
 # Data collection with VR teleoperation via WebXR
 
-## Data collection in MuJoCo environment
+## Data collection in MuJoCo environment {/* #data-collection-in-mujoco-environment */}
 
 Even if you don't have the physical robot, you can still go through the data collection process using the MuJoCo environment.
 This will allow you to understand the data collection process and the data format before collecting the data on the real robot.
 Also, this section is useful for testing your WebXR teleoperation setup and to make sure that everything is working properly before collecting the data on the real robot.
 
-### Setup for MuJoCo environment
+### Setup for MuJoCo environment {/* #setup-for-mujoco-environment */}
 
 Install the data collection software as described in [Installing the data collection software](./setup.mdx#installing-the-data-collection-software).
 
 If you have already cloned `dora-openarm-data-collection` without `--recurse-submodules`, run `git submodule update --init --recursive` in the repository to fetch the nodes.
 
-### Preparation for WebXR teleoperation
+### Preparation for WebXR teleoperation {/* #preparation-for-webxr-teleoperation */}
 
 WebXR requires HTTPS, so a TLS certificate is needed. A self-signed certificate is enough; see the [dora-openarm-webxr](https://github.com/enactic/dora-openarm-webxr#setup) setup instructions for how to generate one.
 
@@ -31,7 +31,7 @@ If you just want to test the WebXR teleoperation, follow the instructions below 
 ./nodes/dora-openarm-webxr/example/prepare_tls.sh $(hostname).local
 ```
 
-### Teleoperation in MuJoCo environment
+### Teleoperation in MuJoCo environment {/* #teleoperation-in-mujoco-environment */}
 
 Run the following command in the `dora-openarm-data-collection` directory with the virtual environment activated.
 
@@ -57,7 +57,7 @@ You can see the "start" button on the web page. Please click it to start the Web
 
 left: MuJoCo environment, right: data collection web UI
 
-### How to control data collection with VR controllers
+### How to control data collection with VR controllers {/* #how-to-control-data-collection-with-vr-controllers */}
 
 You can use button A and B on the right VR controller to control the data collection.
 
@@ -80,7 +80,7 @@ If you fail the task, press the B button to stop recording and mark the episode 
 * **A** : mark as success
 * **B** : mark as failure
 
-### Check the collected data
+### Check the collected data {/* #check-the-collected-data */}
 
 The collected data is stored in `data/webxr-mujoco` by default.
 If you want to change the data path, change the value of `DIRECTORY` of the `recorder` node in `dataflow.yaml`.
@@ -98,11 +98,11 @@ After finishing the data collection, you can check the collected data in the spe
 
 If you don't have the real robot, skip the next two sections and move to the dataset format conversion section to convert the collected data to the LeRobot dataset format for training the policy.
 
-## Data collection on the real robot (pedestal)
+## Data collection on the real robot (pedestal) {/* #data-collection-on-the-real-robot-pedestal */}
 
 If you have the OpenArm 2.0 alone without the cell, you can collect data with WebXR teleoperation.
 
-### Start data collection
+### Start data collection {/* #start-data-collection */}
 
 ```bash
 LEADER=webxr ROBOT=pedestal scripts/dora-envsubst run dataflow.yaml --uv
@@ -121,12 +121,12 @@ The collected data is stored in `data/webxr-pedestal` by default.
 
 `ROBOT=pedestal` only collects action and state data, and does not collect camera images. If you want to collect camera images, use `ROBOT=cell` with the OpenArm 2.0 with the cell.
 
-## Data collection on the real robot (Cell)
+## Data collection on the real robot (Cell) {/* #data-collection-on-the-real-robot-cell */}
 
 For the OpenArm 2.0 with the cell, use `ROBOT=cell`.
 First, make sure that the CAN interfaces are up and running and the cameras are set up properly as described in [Setup](./setup.mdx).
 
-### Start data collection
+### Start data collection {/* #start-data-collection-1 */}
 
 ```bash
 LEADER=webxr ROBOT=cell scripts/dora-envsubst run dataflow.yaml --uv

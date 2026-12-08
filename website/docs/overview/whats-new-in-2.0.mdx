@@ -9,7 +9,7 @@ OpenArm 2.0 is the second major release of the project. Beyond a refreshed arm, 
 
 This page summarizes what changed since 1.0 and why.
 
-## At a Glance
+## At a Glance {/* #at-a-glance */}
 
 | Area | 1.0 | 2.0 |
 |---|---|---|
@@ -18,7 +18,7 @@ This page summarizes what changed since 1.0 and why.
 | Evaluation | Ad-hoc, per-lab setups | Reproducible cell with standardized lighting, cameras, calibration |
 | Teaching / leader device | Leader-follower with a powered arm | Optional motorless [KER](../hardware/openarm-ker/general.mdx) leader for low-fatigue, long-session teleop |
 
-## Hardware: OpenArm 2.0 Arm
+## Hardware: OpenArm 2.0 Arm {/* #hardware-openarm-20-arm */}
 
 The arm keeps the human-scale form factor and payload envelope of 1.0 (7DOF, 4.1 kg nominal / 6.0 kg peak, MISUMI-frame base), and refines the parts that matter most for data collection in tight spaces.
 
@@ -28,7 +28,7 @@ The arm keeps the human-scale form factor and payload envelope of 1.0 (7DOF, 4.1
 
 See [Hardware → OpenArm 2.0](../hardware/openarm-2.0/general.mdx) for full dimensions, payload definitions, motor specifications, and the CAD/BOM drive link.
 
-## New: OpenArm Cell
+## New: OpenArm Cell {/* #new-openarm-cell */}
 
 [OpenArm Cell](../hardware/openarm-cell/general.mdx) is a new piece of hardware introduced in 2.0. It is a standardized evaluation enclosure that fixes the things that usually drift between labs — background, lighting, cameras, and the arm's mounted position — so that benchmark numbers can actually be compared.
 
@@ -40,7 +40,7 @@ Highlights:
 
 The motivation is simple: "Model A outperforms Model B" only carries meaning when both were evaluated under the same conditions. The Cell is the shared substrate that makes that possible.
 
-## New: OpenArm KER
+## New: OpenArm KER {/* #new-openarm-ker */}
 
 [OpenArm KER](../hardware/openarm-ker/general.mdx) (Kinematic Equivalent Replica) is a motorless leader arm whose kinematics match OpenArm 2.0 exactly. With zero actuators, it is lightweight enough to wear or mount near the operator and avoids the fatigue of moving a powered leader for long teleoperation sessions.
 
@@ -52,7 +52,7 @@ KER is part of the OpenArm 2.0 lineup but has not been released yet. The design 
 
 :::
 
-## Documentation and Workflow
+## Documentation and Workflow {/* #documentation-and-workflow */}
 
 The documentation was reorganized around the 2.0 product lineup:
 
@@ -60,7 +60,7 @@ The documentation was reorganized around the 2.0 product lineup:
 - A dedicated Dataset section was added for data-collection workflows that feed the Cell-based evaluation loop.
 - The Overview category was simplified: the previous "Discover OpenArm" and "Project Overview" pages are merged into a single [Project Overview](./index.mdx), and this page was added.
 
-## Continuity from 1.0
+## Continuity from 1.0 {/* #continuity-from-10 */}
 
 Some things deliberately did not change:
 

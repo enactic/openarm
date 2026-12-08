@@ -9,12 +9,12 @@ import BlockImage from '@site/src/components/BlockImage';
 
 # Setup
 
-## Pre-requisites
+## Pre-requisites {/* #pre-requisites */}
 
 * Basic knowledge of Linux command line and text editors (e.g., udev rules, vim/nano).
 * Ubuntu 22.04 or later installed on your machine
 
-## Installing uv
+## Installing uv {/* #installing-uv */}
 
 If you haven't installed uv yet, please follow the instructions below to install it.
 
@@ -24,7 +24,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for more details.
 
-## Installing the data collection software
+## Installing the data collection software {/* #installing-the-data-collection-software */}
 
 The data collection dataflows are provided in [dora-openarm-data-collection](https://github.com/enactic/dora-openarm-data-collection).
 All OpenArm nodes are Git submodules, and `uv sync --locked` installs Python 3.12, the Dora CLI and all node dependencies into `.venv`.
@@ -66,7 +66,7 @@ git submodule update --init --recursive
 uv sync --locked
 ```
 
-### Running the data collection dataflow
+### Running the data collection dataflow {/* #running-the-data-collection-dataflow */}
 
 `dataflow.yaml` is the only dataflow. The leader (the teleoperation device) and the robot are selected by the `LEADER` and `ROBOT` environment variables:
 
@@ -89,7 +89,7 @@ The UI and the recorder use the metadata file `metadata_$ROBOT.yaml` (e.g. `meta
 The collected data is stored in `data/$LEADER-$ROBOT/` (e.g. `data/webxr-mujoco/`) in the [OpenArm Dataset](../dataset/dataset.mdx) format.
 To change the output directory, change `DIRECTORY` of the `recorder` node in `dataflow.yaml`.
 
-## CAN setup
+## CAN setup {/* #can-setup */}
 
 Connect right arm to can0 and left arm to can1.
 If you use the OpenArm Cell, connect the lifter to can2. The lifter is required by `ROBOT=cell`, and it moves for calibration after the dataflow starts.
@@ -114,7 +114,7 @@ openarm-can-cli can_configure
 
 If you just buy the OpenArm 2.0 only and already zero position calibrated, you can skip the next step and move to the [WebXR setup](../tutorial/data-collection-webxr.mdx#data-collection-on-the-real-robot-pedestal) section.
 
-## Zero position setup
+## Zero position setup {/* #zero-position-setup */}
 
 Set the zero position with the mechanical limits of each joint.
 This ensures the arm is in the correct position for data collection and evaluation.
@@ -153,17 +153,17 @@ openarm-can-zero-position-calibration --canport can1 --arm-side left_arm
 
 See [Zero Position Calibration](../setup/openarm-setup/4-motor-config.mdx#step-2-zero-position-calibration) for details.
 
-## Camera setup
+## Camera setup {/* #camera-setup */}
 
 Arducam's default serial number is the same for all cameras, so we need to set the serial number for each camera using arducam config tool.
 
-### 1. Download ArducamUvcConfigUpdateTool
+### 1. Download ArducamUvcConfigUpdateTool {/* #1-download-arducamuvcconfigupdatetool */}
 
 Please download the ArducamUvcConfigUpdateTool from the following link and install it on your machine: [ArducamUvcConfigUpdateTool](https://drive.google.com/file/d/18o7mJFN_W9kx9557TxaUIPYqmbgg887x/view)
 
 It contains a binary file and a user manual for the tool.
 
-### 2. Set the serial number for each Arducam
+### 2. Set the serial number for each Arducam {/* #2-set-the-serial-number-for-each-arducam */}
 
 Open the ArducamUvcConfigUpdateTool and connect each camera one by one. Set the serial number for each camera as follows:
 
@@ -181,7 +181,7 @@ Then, set the SerialNumber for each camera as follows:
 * camera_wrist_left (camera mounted on left wrist): CELL1_CAM_LEFT
 * camera_ceiling (camera mounted on the ceiling): CELL1_CAM_CEILING
 
-### 3. Check the vendor and product ID for the head stereo camera
+### 3. Check the vendor and product ID for the head stereo camera {/* #3-check-the-vendor-and-product-id-for-the-head-stereo-camera */}
 
 The head stereo camera is a ZED camera from Stereolabs.
 You can check the vendor and product ID for the head stereo camera using the following command:
@@ -200,7 +200,7 @@ Bus 004 Device 047: ID 2b03:f682 STEREOLABS ZED-M camera
 
 You need to keep the vendor and product ID (e.g., `2b03:f682`) for the next step.
 
-### 4. Create udev rules for the cameras
+### 4. Create udev rules for the cameras {/* #4-create-udev-rules-for-the-cameras */}
 
 Create a udev rules file and add one rule per camera so that stable symbolic links are created under `/dev/`:
 

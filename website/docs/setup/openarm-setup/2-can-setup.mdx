@@ -7,7 +7,7 @@ sidebar_position: 3
 
 Configure your CAN interface to communicate with the OpenArm motors. This step sets up SocketCAN on Linux to enable CAN bus communication.
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 
 Before proceeding, ensure you have the required tools installed:
 
@@ -22,7 +22,7 @@ sudo apt install -y \
   openarm-can-utils
 ```
 
-## Find Your CAN Interface
+## Find Your CAN Interface {/* #find-your-can-interface */}
 
 First, identify your CAN interface device. List network interfaces to find your CAN adapter and look for interfaces like can0, can1, slcan0, etc.
 
@@ -30,11 +30,11 @@ First, identify your CAN interface device. List network interfaces to find your 
 ip link show
 ```
 
-## Setup the interface
+## Setup the interface {/* #setup-the-interface */}
 
 Replace `can0` with your actual CAN interface name and use a baudrate supported by you interfaces for the steps.
 
-### Option 1: use OpenArm CAN library
+### Option 1: use OpenArm CAN library {/* #option-1-use-openarm-can-library */}
 
 The OpenArm CAN library includes convenient setup commands, example usage:
 
@@ -56,7 +56,7 @@ openarm-can-cli -i can0 can_configure
 openarm-can-cli -i can0 can_configure --no-fd
 ```
 
-### Option 2: setup manually
+### Option 2: setup manually {/* #option-2-setup-manually */}
 
 **CAN 2.0 Mode**
 
@@ -75,7 +75,7 @@ sudo ip link set can0 type can bitrate 1000000 dbitrate 5000000 fd on
 sudo ip link set can0 up
 ```
 
-## Verify Configuration
+## Verify Configuration {/* #verify-configuration */}
 
 Check that your CAN interface is properly configured:
 
@@ -90,7 +90,7 @@ candump can0
 cansend can0 ...
 ```
 
-## Troubleshooting
+## Troubleshooting {/* #troubleshooting */}
 
 If the interface configuration fails:
 

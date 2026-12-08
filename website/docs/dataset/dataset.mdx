@@ -2,13 +2,13 @@
 title: OpenArm Dataset
 ---
 
-## Overview
+## Overview {/* #overview */}
 OpenArm Dataset is a format for storing data collected by OpenArm.
 This dataset format is designed to be flexible, easy to use.
 
 repository: https://github.com/enactic/openarm_dataset 
 
-### Dataset Structure
+### Dataset Structure {/* #dataset-structure */}
 
 The current format version is 0.4.0.
 [dora-openarm-dataset-recorder](https://github.com/enactic/dora-openarm-dataset-recorder) and `Dataset.write()` write datasets in this format.
@@ -69,7 +69,7 @@ Episode IDs are assigned sequentially when recording, so the IDs may have gaps w
 Record each session into a new dataset directory, and combine them with `openarm-dataset-merge` if needed.
 `openarm-dataset-merge` can only merge datasets whose `version`, `equipment` and `frequencies` in `metadata.yaml` are exactly the same, so record the sessions to be merged with the same robot, leader and dataflow.
 
-#### Arm data (`state.parquet`)
+#### Arm data (`state.parquet`) {/* #arm-data-stateparquet */}
 
 `obs/arms/<side>/state.parquet` and `action/arms/<side>/state.parquet` (`<side>` is `right` or `left`) have one row per sample.
 The `timestamp` column is the Unix time in nanoseconds (`timestamp[ns]`), and each of the other columns is a list of `float32` values for one attribute:
@@ -98,13 +98,13 @@ array([-0.0393523 ,  0.9891182 , -0.05177076,  0.7356907 ,  0.07774002,
        -0.07072392,  0.07948788, -0.1246737 ], dtype=float32)
 ```
 
-#### Lifter data (`elevation.parquet`)
+#### Lifter data (`elevation.parquet`) {/* #lifter-data-elevationparquet */}
 
 `obs/lifter/elevation.parquet` and `action/lifter/elevation.parquet` have a `timestamp` column and a `value` column, which is a list with one value: the elevation of the OpenArm Cell lifter.
 The value is the elevation in millimeters from the bottom (declared as `unit: mm` in `metadata.yaml`).
 These files exist only when the lifter is recorded.
 
-#### Cameras
+#### Cameras {/* #cameras */}
 
 Each camera is stored either as a directory of JPEG files (`cameras/<name>/<timestamp>.jpeg`) or as a single uncompressed tar archive (`cameras/<name>.tar`) that contains the same JPEG files.
 The file name is the Unix time in nanoseconds of the camera message (approximately the capture time).
@@ -118,7 +118,7 @@ The OpenArm Cell has five cameras:
 | `ceiling` | Camera mounted on the ceiling |
 | `wrist_left`, `wrist_right` | Cameras mounted on the left and right wrists |
 
-#### Metadata (`metadata.yaml`)
+#### Metadata (`metadata.yaml`) {/* #metadata-metadatayaml */}
 
 `metadata.yaml` describes the whole dataset. Here is an example recorded with the OpenArm Cell and KER:
 
@@ -205,12 +205,12 @@ frequencies:
 When you collect data with [dora-openarm-data-collection](https://github.com/enactic/dora-openarm-data-collection), `location`, `operator`, `tasks` and `equipment` come from the metadata file of the dataflow (`metadata_$ROBOT.yaml`, e.g. `metadata_cell.yaml`), and the recorder adds `version`, `operation_type`, `episodes`, `frequencies`, `equipment.leader` (KER) and `model` (rollout).
 Edit this file before recording to set your location, operator and tasks.
 
-#### Older formats
+#### Older formats {/* #older-formats */}
 
 Older formats (0.1.0 – 0.3.0 and unversioned) can still be read, and `Dataset.write()` (or `openarm-dataset-convert --format openarm`) always writes the latest format.
 In 0.3.0, arm actions were stored as `action/arms/<side>/qpos.parquet` and only joint-space data was supported.
 
-### Install
+### Install {/* #install */}
 
 ```bash
 pip install openarm_dataset
@@ -236,7 +236,7 @@ Some features need optional dependencies:
 
 Conversion to the LeRobot, GR00T and Rerun `.rrd` formats requires [FFmpeg](https://ffmpeg.org/) on `PATH` for video encoding.
 
-### Open a dataset
+### Open a dataset {/* #open-a-dataset */}
 
 Point `Dataset` at the root directory of a recording:
 
@@ -260,7 +260,7 @@ Pass an `Episode` (not an integer index) to the loading methods below.
 {'id': '0', 'success': False, 'task_index': 0}
 ```
 
-### Load observations and actions
+### Load observations and actions {/* #load-observations-and-actions */}
 
 Observations and actions are returned as a dict of pandas DataFrames keyed by
 signal name, indexed by timestamp. Pass `use_unixtime=True` for a float index
@@ -304,7 +304,7 @@ The `gripper` value is passed through without conversion, and the files of the d
 ['joint1', 'joint2', 'joint3', 'joint4', 'joint5', 'joint6', 'joint7', 'gripper']
 ```
 
-### Load camera frames
+### Load camera frames {/* #load-camera-frames */}
 
 ```python
 >>> cameras = dataset.load_cameras(episode)
@@ -320,7 +320,7 @@ dict_keys(['ceiling', 'head_left', 'head_right', 'wrist_left', 'wrist_right'])
 ...     frame = f.load()  # iterate frames
 ```
 
-### Sample synchronized timesteps
+### Sample synchronized timesteps {/* #sample-synchronized-timesteps */}
 
 `dataset.sample` aligns observations, actions, and camera frames onto a fixed
 rate so a policy can consume them as one timestep:
@@ -335,7 +335,7 @@ dict_keys(['arms/right/qpos', 'arms/right/qvel', 'arms/right/qtorque', 'arms/lef
 [('ceiling', (600, 960, 3)), ('head_left', (600, 960, 3)), ('head_right', (600, 960, 3)), ('wrist_left', (600, 960, 3)), ('wrist_right', (600, 960, 3))]
 ```
 
-### Validate a dataset
+### Validate a dataset {/* #validate-a-dataset */}
 
 ```bash
 openarm-dataset-validate /path/to/OpenArmDataset
@@ -346,9 +346,9 @@ By default, the result is recorded as a `valid` flag per episode in `metadata.ya
 `metadata.yaml` is rewritten in the latest format, so convert datasets in an older format with `openarm-dataset-convert --format openarm` first, or pass `--no-update-metadata`.
 See [Command-line tools](./api.mdx#command-line-tools) for the options.
 
-### Conversion to other formats
+### Conversion to other formats {/* #conversion-to-other-formats */}
 
-#### Conversion to LeRobot Dataset (v2.1 / v3.0)
+#### Conversion to LeRobot Dataset (v2.1 / v3.0) {/* #conversion-to-lerobot-dataset-v21--v30 */}
 
 ```bash
 openarm-dataset-convert /path/to/OpenArmDataset /path/to/lerobot_dataset --format lerobot_v2.1
@@ -361,7 +361,7 @@ Useful options:
 * `--arm-dynamics`: also export the recorded joint velocity and torque as `observation.velocity` and `observation.torque`.
 * `--success-only` / `--valid-only`: include only successful / valid episodes.
 
-#### Other formats
+#### Other formats {/* #other-formats */}
 
 `--format` also supports `gr00t` (GR00T LeRobot), `robot_eval_logger` and `openarm` (the latest OpenArm Dataset format).
 With `--format openarm --camera-format tar`, each camera is stored as a single tar archive, which is recommended for uploading to the Hugging Face Hub.

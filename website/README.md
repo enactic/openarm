@@ -26,6 +26,18 @@ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+## Heading IDs
+
+Every heading in `docs/` has an explicit ID such as `## Overview {/* #overview */}`. The IDs keep anchors such as `cli.mdx#troubleshooting` working after a page is translated. Don't change an existing ID, because it breaks links to the heading.
+
+After you add a heading, run the following command to add its ID:
+
+```bash
+npm run write-heading-ids
+```
+
+CI fails if a heading has no ID.
+
 ## Pull request and preview
 
 You can enable preview on your fork by the following:

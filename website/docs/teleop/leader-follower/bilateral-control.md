@@ -6,7 +6,7 @@ sidebar_position: 3
 
 This section describes how to run bilateral control using the provided scripts.
 
-## 💡 Project Architecture Summary
+## 💡 Project Architecture Summary {/* #-project-architecture-summary */}
 
 The project uses a **multi-threaded structure**.
 
@@ -21,7 +21,7 @@ Core control logic is encapsulated in the `Control` class, which supports both:
 - **Bilateral control**: For force-feedback, master-slave style interaction.
 - **Unilateral control**: For single-arm or open-loop operation without feedback.
 
-## Control & Friction Parameters (per joint)
+## Control & Friction Parameters (per joint) {/* #control--friction-parameters-per-joint */}
 
 | Name | Meaning |
 |------|---------|
@@ -32,7 +32,7 @@ Core control logic is encapsulated in the `Control` class, which supports both:
 | **Fv** | Viscous friction (speed-based) |
 | **Fo** | Friction offset (bias correction) |
 
-### Friction Model
+### Friction Model {/* #friction-model */}
 
 The following tanh-based model is used for friction compensation:
 
@@ -40,7 +40,7 @@ The following tanh-based model is used for friction compensation:
 tau_f = Fc * tanh(k * dq) + Fv * dq + Fo
 ```
 
-## Running the Script
+## Running the Script {/* #running-the-script */}
 
 right_arm
 ```bash
@@ -54,7 +54,7 @@ cd openarm_teleop
 ./script/launch_bilateral.sh left_arm can1 can3
 ```
 
-### Arguments
+### Arguments {/* #arguments */}
 
 - `right_arm` or `left_arm`: Specifies which arm to use.
 - `can0, can1`: CAN interface for the leader arm.
@@ -65,7 +65,7 @@ If the CAN interfaces are omitted, the script uses the following defaults:
 - For `right_arm`: leader = `can0`, follower = `can2`
 - For `left_arm`: leader = `can1`, follower = `can3`
 
-### What the Script Does
+### What the Script Does {/* #what-the-script-does */}
 
 1. Validates the arm side (`right_arm` or `left_arm`).
 2. Sets default CAN interfaces if not specified.
@@ -73,7 +73,7 @@ If the CAN interfaces are omitted, the script uses the following defaults:
 4. Launches the bilateral control binary with appropriate arguments.
 5. Cleans up temporary files after execution.
 
-### File Paths Used
+### File Paths Used {/* #file-paths-used */}
 
 - Xacro file: `~/openarm_ros2_ws/src/openarm_description/urdf/robot/v10.urdf.xacro`
 - Generated URDFs: `/tmp/openarm_urdf_gen/{v10_leader.urdf, v10_follower.urdf}`

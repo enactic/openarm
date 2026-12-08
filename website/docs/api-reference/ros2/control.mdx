@@ -11,7 +11,7 @@ To get started, follow this [guide](install) to install ROS2 first to setup and 
 
 The `openarm_description` package provides the complete robot model and visual representation of the OpenArm system.
 
-## Setup
+## Setup {/* #setup */}
 
 The [openarm_ros2](https://github.com/enactic/openarm_ros2) repository contains a collection of packages for use with [ros2_control](https://control.ros.org/humble/index.html).
 
@@ -54,7 +54,7 @@ Before operating with real hardware, you MUST:
 **Improper operation can cause serious injury or equipment damage. Always prioritize safety.**
 :::
 
-## 🚧 ROS2 Control Integration
+## 🚧 ROS2 Control Integration {/* #-ros2-control-integration */}
 
 The [openarm_bringup](https://github.com/enactic/openarm_ros2/tree/main/openarm_bringup) package provides launch files that integrate with the ROS2 control framework. This package provides launch files and configuration to start the hardware interface, load controllers, and connect the physical arm to the ROS2 ecosystem. Once launched, you can use standard ROS2 control tools and interfaces to command the arm and receive feedback.
 
@@ -65,7 +65,7 @@ Hardware Bridge Status
 The hardware bridging components are currently being updated and may be unstable. The gripper bridging logic is particularly under active development.
 :::
 
-### Launch
+### Launch {/* #launch */}
 
 Both v1.0 and v2.0 are supported via the `arm_type` argument.
 
@@ -98,7 +98,7 @@ ros2 launch openarm_bringup openarm.bimanual.launch.py arm_type:=v1.0 use_fake_h
 | `arm_prefix` | `` | Prefix for topic namespacing (for running multiple robots) |
 | `controllers_file` | `openarm_bimanual_controllers.yaml` | Controllers configuration file |
 
-### Topics
+### Topics {/* #topics */}
 
 After launching, the following topics are available:
 
@@ -118,7 +118,7 @@ After launching, the following topics are available:
 | `/left_gripper_controller/state` | `control_msgs/JointTrajectoryControllerState` | Left gripper controller state |
 | `/right_gripper_controller/state` | `control_msgs/JointTrajectoryControllerState` | Right gripper controller state |
 
-### Actions
+### Actions {/* #actions */}
 
 | Action | Type | Description |
 |---|---|---|
@@ -127,7 +127,7 @@ After launching, the following topics are available:
 | `/left_gripper_controller/follow_joint_trajectory` | `control_msgs/action/FollowJointTrajectory` | Execute trajectory on left gripper |
 | `/right_gripper_controller/follow_joint_trajectory` | `control_msgs/action/FollowJointTrajectory` | Execute trajectory on right gripper |
 
-### Verifying the Controllers
+### Verifying the Controllers {/* #verifying-the-controllers */}
 
 After the controllers are successfully launched, you can verify they're working by checking the available topics and actions:
 
@@ -146,13 +146,13 @@ ros2 action send_goal /left_joint_trajectory_controller/follow_joint_trajectory 
 This command moves all left arm joints to a 0.15 radian position over 3 seconds.
 
 
-## 🚧 MoveIt2 Integration
+## 🚧 MoveIt2 Integration {/* #-moveit2-integration */}
 
 [MoveIt2](https://moveit.picknik.ai/main/index.html) is a powerful framework for robotic manipulators that combines inverse kinematics, perception, path planning, and control capabilities.
 
 **The OpenArm MoveIt2 integration is currently under active development.**
 
-### Getting Started with MoveIt2
+### Getting Started with MoveIt2 {/* #getting-started-with-moveit2 */}
 
 Both v1.0 and v2.0 are supported via the `arm_type` argument. The MoveIt2 demo launch starts the move group, RViz, ROS2 control, and all controllers in one command.
 
@@ -181,7 +181,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v1.0 use_fak
 | `robot_controller` | `joint_trajectory_controller` | Controller type: `joint_trajectory_controller` or `forward_position_controller` |
 
 
-### Motion Planning
+### Motion Planning {/* #motion-planning */}
 
 <BlockImage src="software/ros2/moveit_v1.0.png" alt="MoveIt2 v1.0" width="85%" />
 <BlockImage src="software/ros2/moveit_v2.0.png" alt="MoveIt2 v2.0" width="85%" />
@@ -194,7 +194,7 @@ The `Planning` tab provides a GUI to generate trajectories to reach a goal posit
 The MoveIt2 integration is actively being developed. Check the [openarm_ros2 repository](https://github.com/enactic/openarm_ros2) for the latest updates and features.
 :::
 
-## Control Gains
+## Control Gains {/* #control-gains */}
 
 The default gain is set to a relatively low value for safety. As a result, the arm may not be able to reach high angles in some cases. The gain can be adjusted by editing the following configuration file and rebuilding.
 

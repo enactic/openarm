@@ -13,27 +13,27 @@ OpenArm KER is a motorless leader arm that enables intuitive operation of OpenAr
 
 <BlockImage src="tutorial/data-collection-ker/ker-how-to-wear.jpg" alt="OpenArm KER" width="90%" />
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 - Foot pedal (required for data collection)
 - OpenArm KER
 
 The Foot pedal is used to control the data collection. OpenArm KER is used to control the robot arms.
 
-### Core Repositories
+### Core Repositories {/* #core-repositories */}
 - **[openarm_ker](https://github.com/enactic/openarm_ker)**: PC-side data reception library.
 - **[dora-openarm-ker](https://github.com/enactic/dora-openarm-ker)**: dora-rs node implementation for the OpenArm KER.
 
-## Setup
+## Setup {/* #setup */}
 
-### Software setup
+### Software setup {/* #software-setup */}
 
-#### 1. Install system dependencies
+#### 1. Install system dependencies {/* #1-install-system-dependencies */}
 
 ```bash
 sudo apt install libusb-1.0-0-dev
 ```
 
-#### 2. Set up udev rules
+#### 2. Set up udev rules {/* #2-set-up-udev-rules */}
 
 ```bash
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", MODE="0666"' | sudo tee /etc/udev/rules.d/99-m5stack.rules
@@ -48,7 +48,7 @@ lsusb | grep 303a
 
 `303a:4002` should appear in the output.
 
-#### 3. Ping KER with the CLI
+#### 3. Ping KER with the CLI {/* #3-ping-ker-with-the-cli */}
 
 `openarm-ker-cli` is installed with the data collection software (see [Installing the data collection software](./setup.mdx#installing-the-data-collection-software)).
 Run the following command with the virtual environment of `dora-openarm-data-collection` activated.
@@ -75,17 +75,17 @@ openarm-ker-cli stream
 Please push the green button on the KER display to start streaming the data. The encoder angles and the stream rate are shown in the terminal. Press `Ctrl+C` to stop.
 
 
-## Teleoperation and Data Collection
+## Teleoperation and Data Collection {/* #teleoperation-and-data-collection */}
 
 After the setup, you can run the dataflow and start teleoperation / data collection with KER.
 
-### Install the data collection software
+### Install the data collection software {/* #install-the-data-collection-software */}
 
 Install the data collection software as described in [Installing the data collection software](./setup.mdx#installing-the-data-collection-software).
 
 If you have already cloned `dora-openarm-data-collection` without `--recurse-submodules`, run `git submodule update --init --recursive` in the repository to fetch the nodes.
 
-### How to wear KER
+### How to wear KER {/* #how-to-wear-ker */}
 
 1. Connect the device to your PC using a USB Type-C cable.
 2. The KER M5Stack display should turn on.
@@ -99,7 +99,7 @@ If you have already cloned `dora-openarm-data-collection` without `--recurse-sub
      <BlockImage src="tutorial/data-collection-ker/ker-attach.jpg" alt="Back view" width="49%" />
    </div>
 
-### Run the dataflow
+### Run the dataflow {/* #run-the-dataflow */}
 
 Run the following command in the `dora-openarm-data-collection` directory with the virtual environment activated.
 
@@ -152,10 +152,10 @@ If you press success or fail within 1 second after starting with the pedal, it i
 
 Also, you can press the **middle(b)** button to quit the data collection at any time. The episode being recorded is saved as a failure.
 
-### Troubleshooting
+### Troubleshooting {/* #troubleshooting */}
 If you see the following screen, check the possible causes below.
 
-#### 1. If the `ERR` bar is displayed
+#### 1. If the `ERR` bar is displayed {/* #1-if-the-err-bar-is-displayed */}
 
 Possible causes:
 
@@ -165,7 +165,7 @@ Possible causes:
 
 <BlockImage src="tutorial/data-collection-ker/cable-connection.jpg" alt="Cable connection" width="90%" />
 
-#### 2. If Jump Detect is displayed
+#### 2. If Jump Detect is displayed {/* #2-if-jump-detect-is-displayed */}
 
 <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
   <BlockImage src="tutorial/data-collection-ker/jump-detect-zero-position.jpg" alt="Error display for zero position" width="49%" />

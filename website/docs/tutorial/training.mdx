@@ -10,7 +10,7 @@ import BlockImage from '@site/src/components/BlockImage';
 # Training
 
 ---
-## Dataset format conversion to LeRobot dataset format
+## Dataset format conversion to LeRobot dataset format {/* #dataset-format-conversion-to-lerobot-dataset-format */}
 
 After collecting the data, we need to convert the data for training the policy.
 
@@ -25,13 +25,13 @@ uv run openarm-dataset-convert path/to/collected_dataset_path path/to/output_pat
 
 You can also convert to the LeRobot Dataset v2.1 by '--format lerobot_v2.1'. Please see the README.md in the [repository](https://github.com/enactic/openarm_dataset) for further details.
 
-## Training the policy
+## Training the policy {/* #training-the-policy */}
 
 After you collected the data and convert it, you can use it to train a policy.
 
 You can train any model you want, but in this tutorial, we will show how to train the LeRobot ACT policy.
 
-### Dataset
+### Dataset {/* #dataset */}
 
 We assume you already have the dataset in the LeRobot dataset format.
 
@@ -42,14 +42,14 @@ However, in order to make it easier for you to follow the inference tutorial lat
 
 You can use this dataset to train the policy. In order to make training faster, we filtered out ceiling and head_right.
 
-### Training setup
+### Training setup {/* #training-setup */}
 
-#### Pre-requisites
+#### Pre-requisites {/* #pre-requisites */}
 * ffmpeg
 * GPU machine (ACT is not large but still benefits from GPU for training)
 * Hugging Face Hub account (if you want to push the trained model to the Hub)
 
-#### Software
+#### Software {/* #software */}
 In the previous section we converted the data to the LeRobot Dataset v3.0 format, so we will use LeRobot 0.6.1 for training the ACT policy.
 
 ```bash
@@ -58,7 +58,7 @@ source .venv/bin/activate
 uv pip install 'lerobot[training]'==0.6.1
 ```
 
-### Training script
+### Training script {/* #training-script */}
 After setting up the environment, you can use the following script to train the ACT policy on the dataset.
 
 ```bash

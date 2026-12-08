@@ -38,3 +38,10 @@ jobs:
         run: npm run typecheck
       - name: Run ESLint
         run: npm run lint
+      - name: Check heading IDs
+        run: |
+          npm run write-heading-ids
+          if ! git diff --exit-code -- docs; then
+            echo "::error::Some headings in website/docs/ have no explicit ID. Run 'npm run write-heading-ids' in website/ and commit the result."
+            exit 1
+          fi

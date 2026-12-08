@@ -9,9 +9,9 @@ sidebar_position: 2
 
 ---
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 
-### Install
+### Install {/* #install */}
 
 ```bash
 sudo apt install -y libopenarm-can-dev openarm-can-utils
@@ -27,9 +27,9 @@ ip link show | grep can
 
 ---
 
-## Quick Start
+## Quick Start {/* #quick-start */}
 
-### 1. Configure the CAN interface
+### 1. Configure the CAN interface {/* #1-configure-the-can-interface */}
 
 Before communicating with motors, configure the CAN interface baudrate to match your motors.
 
@@ -41,13 +41,13 @@ openarm-can-cli -i can0 can_configure
 openarm-can-cli -i can0 can_configure --no-fd
 ```
 
-### 2. Discover connected motors
+### 2. Discover connected motors {/* #2-discover-connected-motors */}
 
 ```bash
 openarm-can-cli -i can0 discover
 ```
 
-### 3. Enable motors and check status
+### 3. Enable motors and check status {/* #3-enable-motors-and-check-status */}
 
 ```bash
 # Enable all arm motors (IDs 1-8)
@@ -59,7 +59,7 @@ openarm-can-cli -i can0 monitor
 
 ---
 
-## Global Options
+## Global Options {/* #global-options */}
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -74,9 +74,9 @@ openarm-can-cli -i can1 monitor
 
 ---
 
-## Subcommands
+## Subcommands {/* #subcommands */}
 
-### `can_configure` — Configure CAN Interface
+### `can_configure` — Configure CAN Interface {/* #can_configure--configure-can-interface */}
 
 Set up the SocketCAN interface baudrate and mode.
 
@@ -113,7 +113,7 @@ When `-i` is not specified, `can_configure` applies to all interfaces (`can0`–
 
 ---
 
-### `discover` — Scan for Motors
+### `discover` — Scan for Motors {/* #discover--scan-for-motors */}
 
 Scan the CAN bus for connected motors.
 
@@ -161,7 +161,7 @@ After `discover`, always run `can_configure` to restore the correct baudrate bef
 
 ---
 
-### `show_param` — Read Motor Parameters
+### `show_param` — Read Motor Parameters {/* #show_param--read-motor-parameters */}
 
 Read all internal parameters from motors.
 
@@ -202,7 +202,7 @@ CAN Baudrate                   RW   uint32    [0, 9]               9 (5M)
 
 ---
 
-### `write_param` — Write Motor Parameter
+### `write_param` — Write Motor Parameter {/* #write_param--write-motor-parameter */}
 
 Write a value to a specific motor register.
 
@@ -226,7 +226,7 @@ openarm-can-cli -i can0 write_param -c 1 -r 10 -v 1
 
 ---
 
-### `enable` / `disable` — Motor Power Control
+### `enable` / `disable` — Motor Power Control {/* #enable--disable--motor-power-control */}
 
 Enable or disable motor torque output.
 
@@ -255,7 +255,7 @@ openarm-can-cli -i can0 disable
 
 ---
 
-### `monitor` — Live Telemetry Dashboard
+### `monitor` — Live Telemetry Dashboard {/* #monitor--live-telemetry-dashboard */}
 
 Display real-time motor position, velocity, torque, and temperature.
 
@@ -285,7 +285,7 @@ openarm-can-cli -i can0 monitor -d 30000 -t 50
 
 ---
 
-### `change_baud` — Change Motor Baudrate
+### `change_baud` — Change Motor Baudrate {/* #change_baud--change-motor-baudrate */}
 
 Change the internal CAN baudrate of a motor.
 
@@ -339,7 +339,7 @@ openarm-can-cli -i can0 can_configure -d 8000000
 
 ---
 
-### `change_id` — Change Motor CAN ID
+### `change_id` — Change Motor CAN ID {/* #change_id--change-motor-can-id */}
 
 Change the Slave ID and Master ID of a motor.
 
@@ -369,7 +369,7 @@ openarm-can-cli -i can0 change_id -c 5 -s 6 --save
 
 ---
 
-### `set_zero` — Set Motor Zero Position
+### `set_zero` — Set Motor Zero Position {/* #set_zero--set-motor-zero-position */}
 
 ```bash
 # Set zero for all arm motors
@@ -381,7 +381,7 @@ openarm-can-cli -i can0 set_zero --id 1,2
 
 ---
 
-### `clear_error` — Clear Motor Errors
+### `clear_error` — Clear Motor Errors {/* #clear_error--clear-motor-errors */}
 
 Reset motor error flags.
 
@@ -396,9 +396,9 @@ openarm-can-cli -i can0 clear_error [OPTIONS]
 
 ---
 
-## Common Workflows
+## Common Workflows {/* #common-workflows */}
 
-### First-time motor connection
+### First-time motor connection {/* #first-time-motor-connection */}
 
 ```bash
 # 1. Configure interface (match your motor baudrate)
@@ -418,7 +418,7 @@ openarm-can-cli -i can0 enable
 openarm-can-cli -i can0 monitor
 ```
 
-### Change motor baudrate from 5Mbps to 8Mbps
+### Change motor baudrate from 5Mbps to 8Mbps {/* #change-motor-baudrate-from-5mbps-to-8mbps */}
 
 ```bash
 # 1. Configure interface to current motor baudrate (5Mbps)
@@ -435,9 +435,9 @@ openarm-can-cli -i can0 can_configure -d 8000000 --dsp 0.6 --dsjw 1
 
 ---
 
-## Troubleshooting
+## Troubleshooting {/* #troubleshooting */}
 
-### General Checklist
+### General Checklist {/* #general-checklist */}
 
 Before diving into specific issues, go through this checklist:
 
@@ -450,7 +450,7 @@ Before diving into specific issues, go through this checklist:
 
 ---
 
-### No motors found in `discover`
+### No motors found in `discover` {/* #no-motors-found-in-discover */}
 
 1. Go through the general checklist above
 2. Try `--full-scan` to scan all baudrates:
@@ -458,7 +458,7 @@ Before diving into specific issues, go through this checklist:
    openarm-can-cli -i can0 discover --full-scan
    ```
 
-### `show_param` shows no response
+### `show_param` shows no response {/* #show_param-shows-no-response */}
 
 ```
 [!] NO RESPONSE FROM MOTOR - possible causes:
@@ -475,7 +475,7 @@ openarm-can-cli -i can0 discover
 openarm-can-cli -i can0 can_configure -d <BAUDRATE_FROM_DISCOVER>
 ```
 
-### BUS OFF errors in `dmesg`
+### BUS OFF errors in `dmesg` {/* #bus-off-errors-in-dmesg */}
 
 ```bash
 dmesg | grep -i "bus-off"
@@ -488,7 +488,7 @@ dmesg | grep -i "bus-off"
    ```
 3. If using high baudrates (8Mbps+), shorten the cable length
 
-### `change_baud` not taking effect
+### `change_baud` not taking effect {/* #change_baud-not-taking-effect */}
 
 1. Go through the general checklist above
 2. Ensure interface baudrate matches motor's **current** baudrate before running
