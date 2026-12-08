@@ -114,6 +114,7 @@ const config: Config = {
 
   plugins: [
     './src/plugins/csv-loader/index.ts',
+    './src/plugins/shared-assets/index.ts',
     [
       '@docusaurus/plugin-client-redirects',
       {
