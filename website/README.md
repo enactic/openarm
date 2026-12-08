@@ -40,6 +40,8 @@ CI fails if a heading has no ID.
 
 ## Translations
 
+The site is also served in Japanese under `/ja/`.
+
 Following the [Docusaurus i18n tutorial](https://docusaurus.io/docs/i18n/tutorial), `i18n/<locale>/docusaurus-plugin-content-docs/current/` has a file for every file in `docs/`. `i18n/<locale>/sync.json` lists the translated files with the Git blob hash of the English file that each translation is based on. The other files are copies of the English files.
 
 You usually don't need to update the translated files when you change `docs/`. CI only warns about the files that are out of date, and the maintainers update them. The Website workflow updates the copies before building the site, so the site never has outdated copies. If you rename or remove a page or a heading ID that a translation links to, the build fails and you need to fix the link in the translation.
