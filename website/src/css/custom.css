@@ -44,3 +44,25 @@
   --ifm-color-primary-lightest: #bafdff;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* The "Buy Now" button on the overview. */
+.buy-button {
+  margin: 1.5rem 0;
+}
+
+.buy-button a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #5fbbc7;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buy-button a:hover {
+  background-color: #3b8089;
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
