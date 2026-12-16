@@ -125,7 +125,7 @@
 | training | 学習 | |
 | inference | 推論 | |
 | evaluation | 評価 | 「auto-evaluation」は「自動評価」 |
-| reproducible | 再現できる | |
+| reproducible | 再現できる | 「reproducible research」のように研究を修飾するときは「再現性のある」 |
 | dataflow | データフロー | doraのデータフロー |
 | node | ノード | |
 | simulation | シミュレーション | |
