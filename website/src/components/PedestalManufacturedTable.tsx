@@ -25,7 +25,7 @@ export interface PedestalManufacturedComponent extends BoMRecord {
 }
 
 const components: PedestalManufacturedComponent[] = [
-  { name: '250x190mm Base Plate', image: 'base-plate.png', model: 'MVBLK-ASN-48P-Y52TG-L', quantity: 1, unitPrice: 10081, method: 'Metal Cutting (CNC)', material: 'Al6061', manufacturer: 'MiSUMi MEVIY'},
+  { name: '250x190mm Base Plate', image: 'base-plate.png', model: 'MVBLK-ASN-48P-Y52TG-L', quantity: 1, unitPrice: 10081, method: 'Metal Cutting (CNC)', material: 'Al6061', manufacturer: 'MISUMI MEVIY'},
 ];
 
 const columns: BoMTableColumn<PedestalManufacturedComponent>[] = [

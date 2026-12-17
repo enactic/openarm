@@ -23,11 +23,11 @@ export interface PedestalOffTheShelfComponent extends BoMRecord {
 }
 
 const components: PedestalOffTheShelfComponent[] = [
-  { name: '60x60 750mm Aluminum Extrusion', image: 'extrusion.png', model: 'HFSB6-6060-750', quantity: 1, unitPrice: 2760, supplier: 'MiSUMi'},
-  { name: '30x60 60 Degrees Aluminum Extrusion Reinforcement Bracket', image: 'reinforcement.png', model: 'HFBL30A6-3060-123-SSP', quantity: 1, unitPrice: 4069, supplier: 'MiSUMi'},
-  { name: 'M6 30/60 Angle Brackets + Bolt and Nut Set', image: 'bracket.png', model: 'HBLFSDW6-SEP', quantity: 2, unitPrice: 888, supplier: 'MiSUMi'},
-  { name: 'Hexagonal Socket Head Bolts, Nickel Plated', image: 'cbm6-12.png', model: 'CBM6-12', quantity: 8, unitPrice: 148, supplier: 'MiSUMi'},
-  { name: 'Post-insertion spring nuts for aluminum frames for 6 series (groove width 8 mm)', image: 'hntp6-6.png', model: 'HNTP6-6', quantity: 8, unitPrice: 44, supplier: 'MiSUMi'},
+  { name: '60x60 750mm Aluminum Extrusion', image: 'extrusion.png', model: 'HFSB6-6060-750', quantity: 1, unitPrice: 2760, supplier: 'MISUMI'},
+  { name: '30x60 60 Degrees Aluminum Extrusion Reinforcement Bracket', image: 'reinforcement.png', model: 'HFBL30A6-3060-123-SSP', quantity: 1, unitPrice: 4069, supplier: 'MISUMI'},
+  { name: 'M6 30/60 Angle Brackets + Bolt and Nut Set', image: 'bracket.png', model: 'HBLFSDW6-SEP', quantity: 2, unitPrice: 888, supplier: 'MISUMI'},
+  { name: 'Hexagonal Socket Head Bolts, Nickel Plated', image: 'cbm6-12.png', model: 'CBM6-12', quantity: 8, unitPrice: 148, supplier: 'MISUMI'},
+  { name: 'Post-insertion spring nuts for aluminum frames for 6 series (groove width 8 mm)', image: 'hntp6-6.png', model: 'HNTP6-6', quantity: 8, unitPrice: 44, supplier: 'MISUMI'},
 ];
 
 const columns: BoMTableColumn<PedestalOffTheShelfComponent>[] = [
