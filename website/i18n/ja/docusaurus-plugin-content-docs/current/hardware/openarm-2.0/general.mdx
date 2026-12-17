@@ -1,5 +1,5 @@
 ---
-title: General
+title: 基本情報
 sidebar_position: 1
 ---
 
@@ -7,19 +7,19 @@ sidebar_position: 1
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-# General
+# 基本情報
 
-## Key features {/* #key-features */}
+## 主な特長 {/* #key-features */}
 
 <BlockImage src="hardware/openarm-2.0/general/openarm-2.0.png" alt="OpenArm 2.0" />
 
-## Manufacturing Information {/* #manufacturing-information */}
+## 製作のための情報 {/* #manufacturing-information */}
 
 <div style={{padding: '20px', border: '2px solid #e1e8ed', borderRadius: '8px', textAlign: 'center'}}>
-  <h3>📁 3DCAD and BOM</h3>
+  <h3>📁 3D CADと部品表（BOM）</h3>
   <div>
-    3D CAD data required for manufacturing and customization,
-    along with a bill of materials (BOM) containing purchasing information for each component.
+    製作やカスタマイズに必要な3D CADのデータと、
+    各部品の購入情報を載せた部品表（BOM）です。
   </div>
   <a href="https://drive.google.com/drive/folders/1xxUdRus6mLwiBF3Q8xM0EPuFHIoYix0A" style={{
     display: 'inline-block',
@@ -29,67 +29,67 @@ import BlockImage from '@site/src/components/BlockImage';
     textDecoration: 'none',
     borderRadius: '5px',
     fontWeight: 'bold'
-  }}>View Drive</a>
+  }}>ドライブを開く</a>
 </div>
 
-## Head Stereo Camera {/* #head-stereo-camera */}
+## 頭部のステレオカメラ {/* #head-stereo-camera */}
 
-The head stereo camera (ZED mini) is optional.
-You need it for `ROBOT=cell` in data collection.
-See [Setup](../../tutorial/setup.mdx#3-check-the-vendor-and-product-id-for-the-head-stereo-camera) to use it.
+頭部のステレオカメラ（ZED mini）はオプションです。
+データ収集で`ROBOT=cell`を使うときに必要となります。
+使い方は[Setup](../../tutorial/setup.mdx#3-check-the-vendor-and-product-id-for-the-head-stereo-camera)を参照してください。
 
-- The parts to buy are listed in the "Head Camera" section of the BOM.
-- The 3D CAD data is in the [Options](https://drive.google.com/drive/folders/1ZJhmpndp_9CWCtUnLToTrYCXSu-fMuxj) folder:
-  - `OpenArm_2.0_w_Head_Camera.STEP`: The assembly with the head stereo camera
-  - `OpenArm_2.0_Head_Cover.STEP` and `OpenArm_2.0_Chest_Cover.STEP`: The covers to 3D print.
-    The head cover has two bodies, and you need both.
-    The chest cover has two bodies, too.
-    Body 1 (back) is the same as the one in `OpenArm_2.0.STEP`, and body 2 (front) is for the head stereo camera.
-    If you already printed the chest cover without the head stereo camera, print only body 2.
+- 購入する部品は部品表（BOM）の「Head Camera」のセクションに掲載されています。
+- 3D CADのデータは[Options](https://drive.google.com/drive/folders/1ZJhmpndp_9CWCtUnLToTrYCXSu-fMuxj)のフォルダーにあります。
+  - `OpenArm_2.0_w_Head_Camera.STEP`：頭部のステレオカメラを付けた状態の、組み立て済みのモデル
+  - `OpenArm_2.0_Head_Cover.STEP`と`OpenArm_2.0_Chest_Cover.STEP`：3Dプリント用のカバー。
+    頭部のカバーには2つのボディーがあり、両方とも必要です。
+    胸のカバーにも2つのボディーがあります。
+    ボディー1（背面）は`OpenArm_2.0.STEP`のものと同じで、ボディー2（前面）が頭部のステレオカメラ用です。
+    頭部のステレオカメラを付けない胸のカバーをすでにプリントした場合は、ボディー2だけをプリントしてください。
 
-Attach the head stereo camera before the front chest cover.
-The front chest cover has a large slit on the top so that it can be attached after the camera.
-The slit is intentional.
-There is no lid to cover it yet.
-If you have an idea to improve it, share it on [Discord](https://discord.gg/FsZaZ4z3We) or [GitHub](https://github.com/enactic/openarm/issues).
+頭部のステレオカメラは胸の前面カバーより先に取り付けてください。
+胸の前面カバーはカメラの後から取り付けられるように、上に大きなスリットがあります。
+このスリットは意図したものです。
+スリットをふさぐふたはまだありません。
+改善のアイデアがあれば、[Discord](https://discord.gg/FsZaZ4z3We)か[GitHub](https://github.com/enactic/openarm/issues)で共有してください。
 
 :::warning
 
-The head cover and the chest cover released before 2026-11-09 interfere with the camera mount.
-If you have trouble attaching them, print them again with the current files.
-If you could assemble the old ones, you can keep using them.
+2026-11-09より前に公開した頭部のカバーと胸のカバーは、カメラの取り付け部品と干渉します。
+取り付けにくい場合は、最新のファイルでプリントし直してください。
+旧版のカバーで組み立てられた場合は、そのまま使い続けてかまいません。
 
-The covers in `OpenArm_2.0_w_Head_Camera.STEP` are still the old ones.
-Use `OpenArm_2.0_Head_Cover.STEP` and `OpenArm_2.0_Chest_Cover.STEP` for printing.
+`OpenArm_2.0_w_Head_Camera.STEP`の中のカバーはまだ旧版です。
+プリントには`OpenArm_2.0_Head_Cover.STEP`と`OpenArm_2.0_Chest_Cover.STEP`を使用してください。
 
 :::
 
-## General Dimensions {/* #general-dimensions */}
+## 全体の寸法 {/* #general-dimensions */}
 
-OpenArm 2.0 has a small human-like physique.
-The support pillars are made of MiSUMi aluminum frames, making it easy to adjust the dimensions and attach cameras, sensors, and other attachments.
-The base plate has evenly spaced M6 taps, allowing it to be fixed directly to a table or other surface.
-Each joint has a mechanical limit that restricts the range of motion for safety.
+OpenArm 2.0は人間に近い小型の体格です。
+支柱にはMISUMIのアルミフレームを採用しており、寸法の調整や、カメラ、センサーなどの取り付けが容易です。
+ベースプレートには等間隔にM6のねじ穴（タップ）があり、机などに直接固定できます。
+安全のため、各関節には可動範囲を制限するメカニカルリミットがあります。
 
-<BlockImage src="hardware/openarm-2.0/general/v2_mech_stop_conf.png" alt="OpenArm 2.0 Dimensions" />
+<BlockImage src="hardware/openarm-2.0/general/v2_mech_stop_conf.png" alt="OpenArm 2.0の寸法" />
 
-## Payload definition {/* #payload-definition */}
+## 可搬重量の定義 {/* #payload-definition */}
 
-### Nominal payload : 4.1kg {/* #nominal-payload--41kg */}
+### 定格可搬重量：4.1 kg {/* #nominal-payload--41kg */}
 
-Nominal payload means the weight that could be held for one minute in the worst posture (arms extended to maximum).
+定格可搬重量は最も条件の悪い姿勢（腕をいっぱいに伸ばした姿勢）で、1分間保持できる重さです。
 
-<BlockImage src="hardware/openarm-2.0/general/nominal-payload.png" alt="OpenArm 2.0 Nominal Payload" />
+<BlockImage src="hardware/openarm-2.0/general/nominal-payload.png" alt="OpenArm 2.0の定格可搬重量" />
 
-### Peak payload : 6.0kg {/* #peak-payload--60kg */}
+### 最大可搬重量：6.0 kg {/* #peak-payload--60kg */}
 
-Peak payload means the weight that could be moved from the arms down to the worst posture over a period of 3 seconds and held for 1 second before returning.
+最大可搬重量は腕を下ろした姿勢から最も条件の悪い姿勢まで3秒かけて動かし、1秒間保持してから戻せる重さです。
 
-<BlockImage src="hardware/openarm-2.0/general/peak-payload.png" alt="OpenArm 2.0 Peak Payload" />
+<BlockImage src="hardware/openarm-2.0/general/peak-payload.png" alt="OpenArm 2.0の最大可搬重量" />
 
 :::warning
 
-Note that the payload contains the end effector. For example, if a 1.5 kg end-effector is attached to the OpenArm 2.0,
-the nominal payload is 2.6 kg and the peak payload is 4.5 kg.
+可搬重量にはエンドエフェクターの重さも含まれることに注意してください。たとえば、OpenArm 2.0に1.5 kgのエンドエフェクターを取り付けると、
+定格可搬重量は2.6 kg、最大可搬重量は4.5 kgになります。
 
 :::
