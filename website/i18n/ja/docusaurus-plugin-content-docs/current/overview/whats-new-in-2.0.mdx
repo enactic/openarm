@@ -1,73 +1,73 @@
 ---
-title: What's New in 2.0
+title: 2.0の新機能
 sidebar_position: 2
 ---
 
-# What's New in 2.0
+# 2.0の新機能
 
-OpenArm 2.0 is the second major release of the project. Beyond a refreshed arm, it expands OpenArm from "an open-source robot arm" into a full stack for reproducible physical-AI research: the arm, a standardized evaluation cell, and a passive teaching device, all designed to work together.
+OpenArm 2.0は、このプロジェクトの2回目のメジャーリリースです。アームを新しくしただけでなく、OpenArmを「オープンソースのロボットアーム」から、再現性のあるフィジカルAI研究のためのフルスタックへと広げました。アーム、標準化した評価用のセル、動力を持たない教示用の装置の3つを、組み合わせて使えるように設計しています。
 
-This page summarizes what changed since 1.0 and why.
+このページでは、1.0からの変更点とその理由をまとめます。
 
-## At a Glance {/* #at-a-glance */}
+## 変更点の一覧 {/* #at-a-glance */}
 
-| Area | 1.0 | 2.0 |
+| 項目 | 1.0 | 2.0 |
 |---|---|---|
-| Hardware lineup | OpenArm (arm only) | OpenArm 2.0 arm + [OpenArm Cell](../hardware/openarm-cell/general.mdx) + [OpenArm KER](../hardware/openarm-ker/general.mdx) (not yet released) |
-| Gripper | Linkage-driven parallel gripper, no in-hand camera | Compact gripper with an in-hand camera and replaceable fingers |
-| Evaluation | Ad-hoc, per-lab setups | Reproducible cell with standardized lighting, cameras, calibration |
-| Teaching / leader device | Leader-follower with a powered arm | Optional motorless [KER](../hardware/openarm-ker/general.mdx) leader for low-fatigue, long-session teleop |
+| ハードウェアのラインナップ | OpenArm（アームのみ） | OpenArm 2.0のアーム、[OpenArm Cell](../hardware/openarm-cell/general.mdx)、[OpenArm KER](../hardware/openarm-ker/general.mdx)（未リリース） |
+| グリッパー | リンク機構で動く平行グリッパー。ハンドに載せたカメラはなし | ハンドに載せたカメラと、交換できる指を備えたコンパクトなグリッパー |
+| 評価 | 研究室ごとに、その場で用意した構成 | 照明、カメラ、キャリブレーションを標準化した、再現できるセル |
+| 教示用の装置（リーダー） | モーター付きのアームを使うリーダー・フォロワー | オプションで、モーターのない[KER](../hardware/openarm-ker/general.mdx)をリーダーにできる。長時間の遠隔操作でも疲れにくい |
 
-## Hardware: OpenArm 2.0 Arm {/* #hardware-openarm-20-arm */}
+## ハードウェア：OpenArm 2.0のアーム {/* #hardware-openarm-20-arm */}
 
-The arm keeps the human-scale form factor and payload envelope of 1.0 (7DOF, 4.1 kg nominal / 6.0 kg peak, MISUMI-frame base), and refines the parts that matter most for data collection in tight spaces.
+アームは、1.0の人間に近い大きさと形、可搬重量の仕様（7自由度、定格4.1 kg、最大6.0 kg、MISUMIのフレームの台座）を引き継いでいます。そのうえで、狭い場所でのデータ収集で特に重要な部分を改良しました。
 
-- Redesigned end-effector. The gripper uses a simpler actuation mechanism to keep the overall envelope compact, making it easier to reach into confined spaces than the 1.0 gripper.
-- In-hand camera. A camera is integrated inside the gripper case, so in-hand vision is captured directly during grasping. The finger geometry is shaped both for stable grasping and to minimize blind spots in that view.
-- Replaceable fingers. The finger components are easy to swap, so users can iterate on geometries for specific tasks or objects without redesigning the gripper itself.
+- エンドエフェクターの再設計：グリッパーの駆動機構を単純にして、全体の外形をコンパクトに保っています。1.0のグリッパーより、狭い場所に入りやすくなりました。
+- ハンドに載せたカメラ：グリッパーのケースにカメラを内蔵し、つかんでいる間のハンドからの映像を直接取得できます。指の形は、安定してつかめるように、またカメラの死角が最小限になるように設計されています。
+- 交換できる指：指のコンポーネントを簡単に付け替えられます。グリッパー自体を設計し直さずに、作業や物に合わせて指の形を試行錯誤できます。
 
-See [Hardware → OpenArm 2.0](../hardware/openarm-2.0/general.mdx) for full dimensions, payload definitions, motor specifications, and the CAD/BOM drive link.
+詳細な寸法、可搬重量の定義、モーターの仕様、CADと部品表（BOM）を置いたドライブへのリンクは、[Hardware → OpenArm 2.0](../hardware/openarm-2.0/general.mdx)を参照してください。
 
-## New: OpenArm Cell {/* #new-openarm-cell */}
+## 新製品：OpenArm Cell {/* #new-openarm-cell */}
 
-[OpenArm Cell](../hardware/openarm-cell/general.mdx) is a new piece of hardware introduced in 2.0. It is a standardized evaluation enclosure that fixes the things that usually drift between labs — background, lighting, cameras, and the arm's mounted position — so that benchmark numbers can actually be compared.
+[OpenArm Cell](../hardware/openarm-cell/general.mdx)は、2.0で新しく加わったハードウェアです。標準化した評価用の筐体で、研究室ごとにばらつきやすいもの（背景、照明、カメラ、アームの取り付け位置）を固定します。これで、ベンチマークの数値を実際に比較できるようになります。
 
-Highlights:
+主な特長：
 
-- Off-the-shelf MISUMI-based enclosure and power system for maintainability and global availability of parts.
-- Vertically adjustable Z-axis to accommodate different workpiece heights.
-- Area-sensor reach-in stop that cuts power on intrusion into the workspace.
+- 市販のMISUMIの部品で作った筐体と電源系。保守しやすく、世界中で部品を手に入れやすくしています。
+- 上下に調整できるZ軸。作業対象物の高さの違いに合わせられます。
+- エリアセンサーによるReach-In Stop。作業スペースへの侵入を検知すると、電源を切ります。
 
-The motivation is simple: "Model A outperforms Model B" only carries meaning when both were evaluated under the same conditions. The Cell is the shared substrate that makes that possible.
+理由は単純です。「モデルAはモデルBより性能が高い」という主張は、両方を同じ条件で評価して初めて意味を持ちます。Cellは、それを可能にする共通の土台です。
 
-## New: OpenArm KER {/* #new-openarm-ker */}
+## 新製品：OpenArm KER {/* #new-openarm-ker */}
 
-[OpenArm KER](../hardware/openarm-ker/general.mdx) (Kinematic Equivalent Replica) is a motorless leader arm whose kinematics match OpenArm 2.0 exactly. With zero actuators, it is lightweight enough to wear or mount near the operator and avoids the fatigue of moving a powered leader for long teleoperation sessions.
+[OpenArm KER](../hardware/openarm-ker/general.mdx)（Kinematic Equivalent Replica：運動学的に等価なレプリカ）は、モーターのないリーダーアームで、関節の構成はOpenArm 2.0と完全に一致しています。アクチュエーターを1つも持たないので、操作する人が身に着けたり、そばに取り付けたりできるほど軽く、長時間の遠隔操作でも、モーター付きのリーダーを動かすときのように疲れずに済みます。
 
-KER is targeted at extended data-collection workflows where the operator needs to drive the follower for hours.
+KERは、操作する人が何時間もフォロワーを動かす必要がある、長時間のデータ収集を想定しています。
 
 :::note
 
-KER is part of the OpenArm 2.0 lineup but has not been released yet. The design is being finalized, and full CAD and BOM will be published once it is ready.
+KERはOpenArm 2.0のラインナップの一部ですが、まだリリースされていません。設計の最終調整を進めていて、準備ができ次第、CADとBOMをすべて公開します。
 
 :::
 
-## Documentation and Workflow {/* #documentation-and-workflow */}
+## ドキュメントとワークフロー {/* #documentation-and-workflow */}
 
-The documentation was reorganized around the 2.0 product lineup:
+ドキュメントは、2.0の製品ラインナップに合わせて構成し直しました。
 
-- Hardware is split per product (OpenArm 2.0, OpenArm Cell, OpenArm KER) instead of a single "Specifications" section.
-- A dedicated Dataset section was added for data-collection workflows that feed the Cell-based evaluation loop.
-- The Overview category was simplified: the previous "Discover OpenArm" and "Project Overview" pages are merged into a single [Project Overview](./index.mdx), and this page was added.
+- Hardwareのセクションは、1つの「Specifications」のセクションをやめて、製品ごと（OpenArm 2.0、OpenArm Cell、OpenArm KER）に分けました。
+- Cellを使った評価のサイクルにつながるデータ収集のために、専用のDatasetのセクションを追加しました。
+- Overviewのカテゴリーを簡略化しました。以前の「Discover OpenArm」と「Project Overview」のページを[プロジェクトの概要](./index.mdx)へ1つにまとめ、このページを追加しました。
 
-## Continuity from 1.0 {/* #continuity-from-10 */}
+## 1.0から変わらないもの {/* #continuity-from-10 */}
 
-Some things deliberately did not change:
+いくつかの点は、意図して変えていません。
 
-- 7DOF human-scale arm with a MISUMI-frame base.
-- Same motor lineup (DM-J4310-2EC, DM4340, DM-J8009P) as 1.0.
-- Same payload envelope: 4.1 kg nominal / 6.0 kg peak, including the end-effector.
-- Open hardware and software, buildable from public CAD, BOM, and code.
+- MISUMIのフレームの台座を使った、人間に近いサイズの7自由度のアーム。
+- 1.0と同じモーターの構成（DM-J4310-2EC、DM4340、DM-J8009P）。
+- 同じ可搬重量の仕様：エンドエフェクターを含めて、定格4.1 kg、最大6.0 kg。
+- 公開されたCAD、BOM、コードから作れる、オープンなハードウェアとソフトウェア。
 
-If you are still on 1.0, the [1.0 documentation](https://docs.openarm.dev/1.0/) remains available.
-To upgrade a 1.0 arm to 2.0, see [Upgrade from 1.0](../hardware/openarm-2.0/upgrade-from-1.0.mdx).
+まだ1.0を使っている場合は、[1.0のドキュメント](https://docs.openarm.dev/1.0/)も引き続き参照できます。
+1.0のアームを2.0にアップグレードするには、[Upgrade from 1.0](../hardware/openarm-2.0/upgrade-from-1.0.mdx)を参照してください。

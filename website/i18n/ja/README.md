@@ -88,6 +88,7 @@
 | DOF | 自由度 | 「7DOF」は「7自由度」 |
 | joint | 関節 | 「J1」などの関節の番号は訳さない |
 | mechanical limit | メカニカルリミット | 関節が可動範囲より先に回らないように、物理的に止める仕組み |
+| kinematics | 運動学 | 「identical kinematics」のように一致を言うときは「関節の構成が同じ」 |
 | backdrivable | バックドライブできる | |
 | compliance | コンプライアンス | 外から力を受けたときに柔らかくたわむ性質。「法令遵守」と誤解されないよう、初出で「コンプライアンス（外から力を受けたときの柔らかさ）」と補う |
 | payload | 可搬重量 | |
@@ -95,9 +96,14 @@
 | end-effector | エンドエフェクター | |
 | gripper | グリッパー | 「parallel gripper」は「平行グリッパー」 |
 | in-hand camera | ハンドに載せたカメラ | |
+| linkage | リンク機構 | 「linkage-driven」は「リンク機構で動く」 |
 | wrist camera | 手首のカメラ | |
 | base / pedestal | 台座 | |
 | lifter | リフター | OpenArm Cellの昇降装置 |
+| enclosure | 筐体 | OpenArm Cellの外側の枠 |
+| workpiece | 作業対象物 | |
+| area sensor | エリアセンサー | |
+| Reach-In Stop | Reach-In Stop | OpenArm Cellの機能の名前なので訳さない。作業スペースへの侵入を検知して電源を切る |
 | motor | モーター | |
 | encoder | エンコーダー | |
 | torque | トルク | |
@@ -119,7 +125,7 @@
 | training | 学習 | |
 | inference | 推論 | |
 | evaluation | 評価 | 「auto-evaluation」は「自動評価」 |
-| reproducible | 再現できる | |
+| reproducible | 再現できる | 「reproducible research」のように研究を修飾するときは「再現性のある」 |
 | dataflow | データフロー | doraのデータフロー |
 | node | ノード | |
 | simulation | シミュレーション | |
