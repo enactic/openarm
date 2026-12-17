@@ -39,7 +39,7 @@
 - **製品名、プロジェクト名、会社名：** OpenArm、OpenArm 2.0、OpenArm Cell、OpenArm KER、Enactic、MISUMIなど。
 - **ソフトウェア、規格、ファイル形式の名前：** ROS 2、dora、MuJoCo、Isaac Lab、LeRobot、CAN-FD、URDF、MJCFなど。
 - **画面、ボタン、メニュー、ログの文字：** ソフトウェアや機器の表示が英語なら、英語のまま書きます。必要なら意味を補います。例：「KERの画面の**STOP**ボタン」。
-- **このサイトのメニューやサイドバーの名前：** メニューなどの訳（`i18n/ja/`の下のJSONファイル）ができるまでは、英語のまま書きます。例：「[Hardware → OpenArm 2.0 → General](...)を参照してください」。
+- **このサイトのメニューやサイドバーの名前：** メニューなどの訳（`i18n/ja/`の下のJSONファイル）ができるまでは、英語のまま書きます。ただし、訳したページの題名は、訳した題名で書きます。例：「[Hardware → OpenArm 2.0 → 概要](...)を参照してください」。
 - **英語の略語：** QDD、DOF（「7DOF」は「7自由度」と訳す）、BOM、CNC、VR、VLAなど。初出で意味が分かりにくい場合は、括弧で補います。
 
 ## 英語と同じに保つもの
@@ -98,6 +98,7 @@
 | in-hand camera | ハンドに載せたカメラ | |
 | linkage | リンク機構 | 「linkage-driven」は「リンク機構で動く」 |
 | wrist camera | 手首のカメラ | |
+| head stereo camera | 頭部のステレオカメラ | ZED mini |
 | base / pedestal | 台座 | |
 | lifter | リフター | OpenArm Cellの昇降装置 |
 | enclosure | 筐体 | OpenArm Cellの外側の枠 |
@@ -117,6 +118,7 @@
 | power supply | 電源 | |
 | wiring | 配線 | |
 | assembly | 組み立て | |
+| body（CAD） | ボディー | CADのファイルに入っている1つの立体。「body 1」は「ボディー1」 |
 | bill of materials (BOM) | 部品表（BOM） | 初出以外は「BOM」でもよい |
 | data collection | データ収集 | |
 | dataset | データセット | |
@@ -138,5 +140,5 @@
 ## 判断の例
 
 - **名前は英語のまま残し、必要なら意味を補います。** 例：「Kinematic Equivalent Replica（運動学的に等価なレプリカ）」。
-- **このサイトのメニューの名前は、画面の表示に合わせます。** メニューがまだ英語なら、「Hardware → OpenArm 2.0 → General」のように英語のまま書きます。
+- **このサイトのメニューの名前は、画面の表示に合わせます。** メニューがまだ英語なら英語のまま、ページの題名を訳したらその題名で、「Hardware → OpenArm 2.0 → 概要」のように書きます。
 - **ページの中のボタンやリンクの文は訳します。** 例：「Buy Now →」は「今すぐ購入 →」。
