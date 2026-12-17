@@ -100,6 +100,7 @@
 | wrist camera | 手首のカメラ | |
 | head stereo camera | 頭部のステレオカメラ | ZED mini |
 | optical format | 光学サイズ | 「1/2.6"」は「1/2.6型」。実際の寸法ではなく、撮像管の時代から続く呼び名なので「インチ」と訳さない |
+| field of view (FOV) | 視野 | 仕様の角度の「FOV」は「視野角（FOV）」 |
 | base / pedestal | 台座 | |
 | lifter | リフター | OpenArm Cellの昇降装置 |
 | enclosure | 筐体 | OpenArm Cellの外側の枠 |
