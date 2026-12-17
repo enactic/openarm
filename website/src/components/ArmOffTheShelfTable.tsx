@@ -23,21 +23,21 @@ export interface ArmOffTheShelfComponent extends BoMRecord {
 }
 
 const components: ArmOffTheShelfComponent[] = [
-  { name: 'M3x6 bolt', image: 'm3-6.png', model: 'CBE3-6', quantity: 146, unitPrice: 44, supplier: 'MiSUMi' },
-  { name: 'M3x8 bolt', image: 'm3-8.png', model: 'CBE3-8', quantity: 38, unitPrice: 56, supplier: 'MiSUMi' },
-  { name: 'M3x15 bolt', image: 'm3-15.png', model: 'CBE3-15', quantity: 24, unitPrice: 52, supplier: 'MiSUMi' },
-  { name: 'M3x18 bolt', image: 'm3-18.png', model: 'CBE3-18', quantity: 12, unitPrice: 54, supplier: 'MiSUMi' },
-  { name: 'M4x6 bolt', image: 'm4-6.png', model: 'CBE4-6', quantity: 16, unitPrice: 54, supplier: 'MiSUMi' },
-  { name: 'M4x8 bolt', image: 'm4-8.png', model: 'CBE4-8', quantity: 16, unitPrice: 61, supplier: 'MiSUMi' },
-  { name: 'M4x10 bolt', image: 'm4-10.png', model: 'CBE4-10', quantity: 24, unitPrice: 59, supplier: 'MiSUMi' },
-  { name: 'M5x10 bolt', image: 'm5-10.png', model: 'CBE5-10', quantity: 24, unitPrice: 59, supplier: 'MiSUMi' },
-  { name: 'Circular Post - Threaded on Both Ends', image: 'circular-post-61.png', model: 'AETTS8-61-SC0-M3-N3', quantity: 2, unitPrice: 1120, supplier: 'MiSUMi' },
-  { name: 'Circular Post - Threaded on Both Ends', image: 'circular-post-74-2.png', model: 'AETTS8-74.2-SC0-M3-N3', quantity: 4, unitPrice: 1120, supplier: 'MiSUMi' },
-  { name: 'Step Bolt', image: 'dbsy465.png', model: 'DBSY4-6-5', quantity: 4, unitPrice: 425, supplier: 'MiSUMi' },
-  { name: 'Single-row deep groove ball bearing', image: 'mr106zz1.png', model: 'MR106ZZ1', quantity: 4, unitPrice: 344, supplier: 'MiSUMi' },
-  { name: 'Ball bearing, flanged, double shielded', image: 'fl6700zz.png', model: 'FL6700ZZ', quantity: 4, unitPrice: 880, supplier: 'MiSUMi' },
-  { name: 'Ball bearing, flanged, double shielded', image: 'fl6803zz.png', model: 'FL6803ZZ', quantity: 2, unitPrice: 1950, supplier: 'MiSUMi' },
-  { name: 'Ultra-thin resin washer', image: 'washer.png', model: 'SWSPS12-6-0.5', quantity: 8, unitPrice: 250, supplier: 'MiSUMi' }
+  { name: 'M3x6 bolt', image: 'm3-6.png', model: 'CBE3-6', quantity: 146, unitPrice: 44, supplier: 'MISUMI' },
+  { name: 'M3x8 bolt', image: 'm3-8.png', model: 'CBE3-8', quantity: 38, unitPrice: 56, supplier: 'MISUMI' },
+  { name: 'M3x15 bolt', image: 'm3-15.png', model: 'CBE3-15', quantity: 24, unitPrice: 52, supplier: 'MISUMI' },
+  { name: 'M3x18 bolt', image: 'm3-18.png', model: 'CBE3-18', quantity: 12, unitPrice: 54, supplier: 'MISUMI' },
+  { name: 'M4x6 bolt', image: 'm4-6.png', model: 'CBE4-6', quantity: 16, unitPrice: 54, supplier: 'MISUMI' },
+  { name: 'M4x8 bolt', image: 'm4-8.png', model: 'CBE4-8', quantity: 16, unitPrice: 61, supplier: 'MISUMI' },
+  { name: 'M4x10 bolt', image: 'm4-10.png', model: 'CBE4-10', quantity: 24, unitPrice: 59, supplier: 'MISUMI' },
+  { name: 'M5x10 bolt', image: 'm5-10.png', model: 'CBE5-10', quantity: 24, unitPrice: 59, supplier: 'MISUMI' },
+  { name: 'Circular Post - Threaded on Both Ends', image: 'circular-post-61.png', model: 'AETTS8-61-SC0-M3-N3', quantity: 2, unitPrice: 1120, supplier: 'MISUMI' },
+  { name: 'Circular Post - Threaded on Both Ends', image: 'circular-post-74-2.png', model: 'AETTS8-74.2-SC0-M3-N3', quantity: 4, unitPrice: 1120, supplier: 'MISUMI' },
+  { name: 'Step Bolt', image: 'dbsy465.png', model: 'DBSY4-6-5', quantity: 4, unitPrice: 425, supplier: 'MISUMI' },
+  { name: 'Single-row deep groove ball bearing', image: 'mr106zz1.png', model: 'MR106ZZ1', quantity: 4, unitPrice: 344, supplier: 'MISUMI' },
+  { name: 'Ball bearing, flanged, double shielded', image: 'fl6700zz.png', model: 'FL6700ZZ', quantity: 4, unitPrice: 880, supplier: 'MISUMI' },
+  { name: 'Ball bearing, flanged, double shielded', image: 'fl6803zz.png', model: 'FL6803ZZ', quantity: 2, unitPrice: 1950, supplier: 'MISUMI' },
+  { name: 'Ultra-thin resin washer', image: 'washer.png', model: 'SWSPS12-6-0.5', quantity: 8, unitPrice: 250, supplier: 'MISUMI' }
 ];
 
 const columns: BoMTableColumn<ArmOffTheShelfComponent>[] = [
