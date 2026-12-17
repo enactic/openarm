@@ -107,7 +107,11 @@
 | Reach-In Stop | Reach-In Stop | OpenArm Cellの機能の名前なので訳さない。作業スペースへの侵入を検知して電源を切る |
 | motor | モーター | |
 | encoder | エンコーダー | |
+| magnetic encoder | 磁気式エンコーダー | |
 | torque | トルク | |
+| reduction ratio | 減速比 | 「10:1」はそのまま書く |
+| bearing | ベアリング | 「cross-roller bearing」は「クロスローラーベアリング」、「ball bearing」は「ボールベアリング」 |
+| rigidity | 剛性 | |
 | gain | ゲイン | |
 | firmware | ファームウェア | |
 | calibration | キャリブレーション | |

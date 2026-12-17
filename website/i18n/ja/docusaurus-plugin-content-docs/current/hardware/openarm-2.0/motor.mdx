@@ -1,5 +1,5 @@
 ---
-title: Motor
+title: モーター
 sidebar_position: 2
 ---
 
@@ -7,48 +7,48 @@ sidebar_position: 2
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-# Motor
+# モーター
 
-## Motor Location {/* #motor-location */}
+## モーターの配置 {/* #motor-location */}
 
-OpenArm 2.0 uses the DAMIAO 43 series and DAMIAO 8009P motors.
-To efficiently achieve high payload capacity, different motors are selected for each joint from the shoulder to the end-effector.
-To ensure greater rigidity and precision, motors equipped with cross-roller bearings are used in sections supported on one side.
-Although the DAMIAO 4340 series is not a QDD motor, it was chosen to balance high payload capacity with a clean, compact appearance.
+OpenArm 2.0はDAMIAO 43シリーズとDAMIAO 8009Pのモーターを採用しています。
+大きな可搬重量を効率よく実現するため、肩からエンドエフェクターまで、関節によって異なるモーターを選定しています。
+剛性と精度を高めるため、片側だけで支える部分にはクロスローラーベアリングを備えたモーターを使用しています。
+DAMIAO 4340シリーズはQDDのモーターではありませんが、大きな可搬重量と、すっきりしたコンパクトな外観を両立するために選定しました。
 
-<BlockImage src="hardware/openarm-2.0/motor/location.png" alt="Motor Location" />
+<BlockImage src="hardware/openarm-2.0/motor/location.png" alt="モーターの配置" />
 
-## Detailed Specifications {/* #detailed-specifications */}
+## 詳細な仕様 {/* #detailed-specifications */}
 
-| Parameter | **DM-J4310-2EC V1.1** | **DM4340 series** | **DM-J8009P-2EC** |
+| 項目 | **DM-J4310-2EC V1.1** | **DM4340シリーズ** | **DM-J8009P-2EC** |
 |---------------------------|----------------|----------------|----------------|
-| **Datasheet** | [Datasheet of DM-J4310-2EC V1.1](https://damiao.enactic.ai/en/products/hardware/dm-j4310-2ec-v1.1) | [Datasheet of DM-J4340-2EC](https://damiao.enactic.ai/en/products/hardware/dm-j4310-2ec-v1.1), [Drawing of DM-J4340P-2EC](https://damiao.enactic.ai/en/products/hardware/dm-j4340p-2ec-v1.0) | [Datasheet of DM-J8009-2EC](https://damiao.enactic.ai/en/products/hardware/dm-j8009p-2ec-v1.0) |
-| **Rated Voltage** | 24V | 24V | 24V (Supports 24–48V) |
-| **Rated Current** | 2.5A | 2.5A | 20A |
-| **Peak Current** | 7.5A | 8A | 50A |
-| **Rated Torque** | 3 Nm | 9 Nm | 20 Nm |
-| **Peak Torque** | 7 Nm | 27 Nm | 40 Nm |
-| **Rated Speed** | 120 rpm | 36 rpm | 24V: 100 rpm / 48V: 200 rpm |
-| **Max No-load Speed** | 200 rpm | 52 rpm | 24V: 160 rpm / 48V: 320 rpm |
-| **Reduction Ratio** | 10:1 | 40:1 | 9:1 |
-| **Number of Pole Pairs** | 14 | 14 | 21 |
-| **Phase Inductance** | 340 μH | 317 μH | 61 μH (at 25°C) |
-| **Phase Resistance** | 650 mΩ | 760 mΩ | 90 mΩ (at 25°C) |
-| **Outer Diameter** | 56 mm | 57 mm | 98 mm |
-| **Height** | 46 mm | 53.3 mm | 61.7 mm |
-| **Motor Weight** | 300 g | 362 g | 896 g |
-| **Encoder Bits** | 14-bit | 14-bit | 14-bit |
-| **No. of Encoders** | 2 | 2 | 2 |
-| **Encoder Type** | Magnetic encoder (single-turn) | Magnetic encoder (single-turn) | Magnetic encoder (single-turn) |
-| **Control Interface** | CAN | CAN | CAN |
+| **データシート** | [DM-J4310-2EC V1.1のデータシート](https://damiao.enactic.ai/en/products/hardware/dm-j4310-2ec-v1.1) | [DM-J4340-2ECのデータシート](https://damiao.enactic.ai/en/products/hardware/dm-j4310-2ec-v1.1)、[DM-J4340P-2ECの図面](https://damiao.enactic.ai/en/products/hardware/dm-j4340p-2ec-v1.0) | [DM-J8009-2ECのデータシート](https://damiao.enactic.ai/en/products/hardware/dm-j8009p-2ec-v1.0) |
+| **定格電圧** | 24V | 24V | 24V（24〜48Vに対応） |
+| **定格電流** | 2.5A | 2.5A | 20A |
+| **最大電流** | 7.5A | 8A | 50A |
+| **定格トルク** | 3 Nm | 9 Nm | 20 Nm |
+| **最大トルク** | 7 Nm | 27 Nm | 40 Nm |
+| **定格回転数** | 120 rpm | 36 rpm | 24Vのとき100 rpm、48Vのとき200 rpm |
+| **最大無負荷回転数** | 200 rpm | 52 rpm | 24Vのとき160 rpm、48Vのとき320 rpm |
+| **減速比** | 10:1 | 40:1 | 9:1 |
+| **極対数** | 14 | 14 | 21 |
+| **相インダクタンス** | 340 μH | 317 μH | 61 μH（25°Cのとき） |
+| **相抵抗** | 650 mΩ | 760 mΩ | 90 mΩ（25°Cのとき） |
+| **外径** | 56 mm | 57 mm | 98 mm |
+| **高さ** | 46 mm | 53.3 mm | 61.7 mm |
+| **モーターの重さ** | 300 g | 362 g | 896 g |
+| **エンコーダーのビット数** | 14ビット | 14ビット | 14ビット |
+| **エンコーダーの数** | 2 | 2 | 2 |
+| **エンコーダーの種類** | 磁気式エンコーダー（シングルターン） | 磁気式エンコーダー（シングルターン） | 磁気式エンコーダー（シングルターン） |
+| **制御インターフェース** | CAN | CAN | CAN |
 {/*| **Parameter Adjustment Interface** | UART@921600 bps | UART@921600 bps | USB-to-CAN |
 | **Control Modes** | MIT, Speed, Position | MIT, Speed, Position | MIT, Speed, Position |
 | **Protection** | Over-temp, over-voltage, over-current, under-voltage, comm loss | Same | Dual-temp protection, same features |*/}
 
 :::warning
-📌 Note: While the linked datasheet is for the DM8009 model, the actual motor used in our arms is the DM8009P. The specifications of both models are nearly identical, and for all practical purposes, the DM8009 datasheet provides an accurate reference for evaluating the motor's performance and compatibility.
+📌 注：リンク先のデータシートはDM8009のものですが、実際にアームで使っているモーターはDM8009Pです。2つのモデルの仕様はほぼ同じで、実用上はDM8009のデータシートが、モーターの性能や互換性を評価するための正確な資料になります。
 :::
 
 :::info
-For detailed specifications and resources on the motors used in this project, please visit [the official Damiao GitHub page](https://github.com/dmBots). It includes datasheets, communication protocols, and configuration tools for various models.
+このプロジェクトで使用しているモーターの詳しい仕様と資料は、[Damiaoの公式GitHubページ](https://github.com/dmBots)を参照してください。各種モデルのデータシート、通信プロトコル、設定ツールが掲載されています。
 :::
