@@ -16,13 +16,16 @@
 // Keeps the translated docs in sync with the English docs.
 //
 // Every locale has a file in `i18n/<locale>/docusaurus-plugin-content-docs/
-// current/` for every file in `docs/`. `i18n/<locale>/sync.json` lists the
-// translated files with the Git blob hash of the English file that each
-// translation is based on:
+// current/` for every file in `docs/`. A translated file has the Git blob
+// hash of the English file that it is based on in its front matter:
 //
-//   {
-//     "overview/index.mdx": "<blob hash>"
-//   }
+//   ---
+//   title: ...
+//   translated_from: <blob hash>
+//   ---
+//
+// The hash is in each file instead of in one list, so that pull requests
+// that translate different files don't conflict.
 //
 // The other files are copies of the English files. `sync` overwrites them,
 // so run `mark-translated` as soon as a file is translated.
@@ -63,14 +66,17 @@ const translatableFrontMatterKeys = new Set([
   'pagination_label',
   'keywords',
 ]);
+// The front matter key of the Git blob hash of the English file that a
+// translation is based on.
+const sourceHashKey = 'translated_from';
+// Accepts CRLF and empty front matter. `website/.gitattributes` keeps the
+// docs in LF, but a file may still have CRLF, and treating a translation
+// as a copy because of it would let `sync` overwrite the translation.
+const frontMatterPattern = /^---\r?\n(?:([\s\S]*?)\r?\n)?---(?:\r?\n|$)/;
 
 function localeDocsDir(locale) {
   return path.join(i18nDir, locale, 'docusaurus-plugin-content-docs',
                    'current');
-}
-
-function manifestPath(locale) {
-  return path.join(i18nDir, locale, 'sync.json');
 }
 
 function listLocales() {
@@ -113,21 +119,56 @@ function blobHash(content) {
     .digest('hex');
 }
 
-function readManifest(locale) {
-  const file = manifestPath(locale);
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : {};
+// Returns the lines of the front matter of `text`, or null if it has no
+// front matter.
+function frontMatterLines(text) {
+  const match = frontMatterPattern.exec(text);
+  if (!match) {
+    return null;
+  }
+  return match[1] === undefined ? [] : match[1].split(/\r?\n/);
 }
 
-function writeManifest(locale, manifest) {
-  const files = Object.keys(manifest).sort();
-  if (files.length === 0) {
-    fs.rmSync(manifestPath(locale), { force: true });
-    return;
+function isSourceHashLine(line) {
+  return line.startsWith(`${sourceHashKey}:`);
+}
+
+// Returns the value of `translated_from` in `content`, or null if
+// `content` doesn't have it, which means that `content` isn't a
+// translation. The value may not be a valid hash; see isValidHash().
+function readSourceHash(content) {
+  if (!content) {
+    return null;
   }
-  const sorted = Object.fromEntries(files.map((file) => [file,
-                                                         manifest[file]]));
-  fs.writeFileSync(manifestPath(locale),
-                   `${JSON.stringify(sorted, null, 2)}\n`);
+  const lines = frontMatterLines(content.toString('utf-8'));
+  const line = lines?.find(isSourceHashLine);
+  if (line === undefined) {
+    return null;
+  }
+  return line.slice(sourceHashKey.length + 1).trim()
+    .replace(/^(["'])(.*)\1$/, '$2')
+    .toLowerCase();
+}
+
+function isValidHash(hash) {
+  return /^[0-9a-f]{40}$/.test(hash);
+}
+
+// Returns `content` with `hash` as the hash of the English file that it is
+// based on.
+function writeSourceHash(content, hash) {
+  const text = content.toString('utf-8');
+  const newline = text.includes('\r\n') ? '\r\n' : '\n';
+  const line = `${sourceHashKey}: ${hash}`;
+  const lines = frontMatterLines(text);
+  if (!lines) {
+    return `---${newline}${line}${newline}---${newline}${text}`;
+  }
+  const body = text.slice(frontMatterPattern.exec(text)[0].length);
+  const newLines = [...lines.filter((frontMatterLine) =>
+    !isSourceHashLine(frontMatterLine)), line];
+  return `---${newline}${newLines.join(newline)}${newline}---${newline}` +
+    body;
 }
 
 // Prints a message. In GitHub Actions, `level` ("error" or "warning") also
@@ -143,11 +184,11 @@ function report(locale, file, message, level = null) {
 
 // Extracts what must be the same in a translation as in the English file.
 function extractStructure(content) {
-  let body = content;
+  let body = content.replace(/\r\n/g, '\n');
   const frontMatter = {};
-  const frontMatterMatch = /^---\n([\s\S]*?)\n---\n/.exec(body);
+  const frontMatterMatch = frontMatterPattern.exec(body);
   if (frontMatterMatch) {
-    for (const line of frontMatterMatch[1].split('\n')) {
+    for (const line of frontMatterLines(body)) {
       const match = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
       if (match) {
         frontMatter[match[1]] = match[2];
@@ -227,6 +268,9 @@ function compareTranslation(english, translation) {
   const keys = new Set([...Object.keys(expected.frontMatter),
                         ...Object.keys(actual.frontMatter)]);
   for (const key of keys) {
+    if (key === sourceHashKey) {
+      continue;
+    }
     if (translatableFrontMatterKeys.has(key)) {
       if (!(key in actual.frontMatter)) {
         problems.push(`Front matter: ${key} is missing`);
@@ -286,28 +330,30 @@ function checkTranslation(locale, file) {
 }
 
 function commandCheck(locale) {
-  const manifest = readManifest(locale);
   const localeDir = localeDocsDir(locale);
   let ok = true;
-  const files = new Set([...listDocs(docsDir), ...listDocs(localeDir),
-                         ...Object.keys(manifest)]);
+  const files = new Set([...listDocs(docsDir), ...listDocs(localeDir)]);
   for (const file of [...files].sort()) {
     const english = readFile(docsDir, file);
     const localeFile = readFile(localeDir, file);
+    const sourceHash = readSourceHash(localeFile);
     if (!english) {
       report(locale, file, 'The English file was removed (run sync)',
              'warning');
-    } else if (!(file in manifest)) {
+    } else if (sourceHash === null) {
       if (!localeFile || !localeFile.equals(english)) {
         report(locale, file,
                'The copy differs from the English file (run sync, or ' +
                  'mark-translated if it is a translation)',
                'warning');
       }
-    } else if (!localeFile) {
-      report(locale, file, 'The translation is missing', 'error');
+    } else if (!isValidHash(sourceHash)) {
+      report(locale, file,
+             `${sourceHashKey} isn't a Git blob hash (run mark-translated ` +
+               'after checking the translation)',
+             'error');
       ok = false;
-    } else if (manifest[file] !== blobHash(english)) {
+    } else if (sourceHash !== blobHash(english)) {
       report(locale, file,
              'The English file changed after the translation was updated ' +
                '(see diff)',
@@ -320,14 +366,14 @@ function commandCheck(locale) {
 }
 
 function commandSync(locale) {
-  const manifest = readManifest(locale);
   const localeDir = localeDocsDir(locale);
   for (const file of listDocs(docsDir)) {
-    if (file in manifest) {
-      continue;
-    }
     const english = readFile(docsDir, file);
     const localeFile = readFile(localeDir, file);
+    // Don't overwrite a translation even if its hash is broken.
+    if (readSourceHash(localeFile) !== null) {
+      continue;
+    }
     if (!localeFile || !localeFile.equals(english)) {
       fs.mkdirSync(path.dirname(path.join(localeDir, file)),
                    { recursive: true });
@@ -335,27 +381,28 @@ function commandSync(locale) {
       report(locale, file, 'Copied the English file');
     }
   }
-  for (const file of new Set([...listDocs(localeDir),
-                              ...Object.keys(manifest)])) {
+  for (const file of listDocs(localeDir)) {
     if (readFile(docsDir, file)) {
       continue;
     }
     fs.rmSync(path.join(localeDir, file), { force: true });
-    delete manifest[file];
     report(locale, file, 'Removed because the English file was removed');
   }
-  writeManifest(locale, manifest);
   return true;
 }
 
 function commandDiff(locale, files) {
-  const manifest = readManifest(locale);
   for (const file of files) {
-    if (!(file in manifest)) {
+    const sourceHash = readSourceHash(readFile(localeDocsDir(locale), file));
+    if (sourceHash === null) {
       throw new Error(`${locale}: ${file} isn't translated`);
     }
+    if (!isValidHash(sourceHash)) {
+      throw new Error(`${locale}: ${file}: ${sourceHashKey} isn't a Git ` +
+                      'blob hash');
+    }
     const current = blobHash(readFile(docsDir, file));
-    if (manifest[file] === current) {
+    if (sourceHash === current) {
       report(locale, file, 'The translation is up to date');
       continue;
     }
@@ -363,24 +410,25 @@ function commandDiff(locale, files) {
     // content.
     console.log(`${locale}: ${file}: Changes of docs/${file}:`);
     process.stdout.write(execFileSync(
-      'git', ['diff', '--no-color', manifest[file], current],
+      'git', ['diff', '--no-color', sourceHash, current],
       { cwd: websiteDir, encoding: 'utf-8' }));
   }
   return true;
 }
 
 function commandMarkTranslated(locale, files) {
-  const manifest = readManifest(locale);
+  const localeDir = localeDocsDir(locale);
   let ok = true;
   for (const file of files) {
     if (!checkTranslation(locale, file)) {
       ok = false;
       continue;
     }
-    manifest[file] = blobHash(readFile(docsDir, file));
+    const hash = blobHash(readFile(docsDir, file));
+    fs.writeFileSync(path.join(localeDir, file),
+                     writeSourceHash(readFile(localeDir, file), hash));
     report(locale, file, 'Marked as translated');
   }
-  writeManifest(locale, manifest);
   return ok;
 }
 
