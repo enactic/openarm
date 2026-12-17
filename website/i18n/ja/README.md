@@ -111,6 +111,7 @@
 | torque | トルク | |
 | reduction ratio | 減速比 | 「10:1」はそのまま書く |
 | bearing | ベアリング | 「cross-roller bearing」は「クロスローラーベアリング」、「ball bearing」は「ボールベアリング」 |
+| rigidity | 剛性 | |
 | gain | ゲイン | |
 | firmware | ファームウェア | |
 | calibration | キャリブレーション | |
