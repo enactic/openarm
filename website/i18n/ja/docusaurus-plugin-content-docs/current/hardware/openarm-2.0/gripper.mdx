@@ -1,49 +1,50 @@
 ---
-title: Gripper
+title: グリッパー
 sidebar_position: 3
+translated_from: a33290b189c07be14b9a7e7f6526e5aa262a10b2
 ---
 
-# Gripper
+# グリッパー
 
 ```mdx-code-block
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-## Key features {/* #key-features */}
+## 主な特長 {/* #key-features */}
 
-The OpenArm 2.0 end-effector is designed with a simple actuation mechanism to keep the overall size compact.
-Compared with the previous version, this makes it easier to perform tasks in confined spaces, such as reaching into narrow areas.
+OpenArm 2.0のエンドエフェクターは、全体の大きさをコンパクトに保つため、駆動機構を単純にしています。
+これにより、従来のバージョンと比べて、狭い場所に入り込むなど限られたスペースでの作業がしやすくなりました。
 
-A built-in camera is integrated inside the case, enabling direct acquisition of in-hand vision during grasping.
-The finger geometry is designed not only to provide stable grasping performance, but also to minimize blind spots and maintain a clear field of view while handling objects.
+グリッパーのケースにカメラを内蔵しているので、つかんでいる間のハンドからの映像を直接取得できます。
+指の形は物を安定してつかめるように設計されています。また、物を扱っている間もカメラの死角を最小限にし、視野をはっきり保てるようになっています。
 
-The finger components are also designed to be easily replaceable, providing a flexible development platform where users can customize and improve the finger design for their specific tasks, or evaluate specialized geometries optimized for particular objects and applications.
+指のコンポーネントを簡単に交換できるようにも設計されており、柔軟な開発プラットフォームになっています。作業に合わせて指の設計をカスタマイズ・改良したり、特定の物や用途に最適化した形を評価したりできます。
 
-<BlockImage src="hardware/openarm-2.0/gripper/gripper.png" alt="OpenArm 2.0 Gripper" />
+<BlockImage src="hardware/openarm-2.0/gripper/gripper.png" alt="OpenArm 2.0のグリッパー" />
 
-## Camera {/* #camera */}
+## カメラ {/* #camera */}
 
-The in-hand camera is an Arducam B0495, one per arm.
-It is a USB camera that works as a standard UVC device, so no additional driver is required.
-See [Camera setup](../../tutorial/setup.mdx#camera-setup) for how to set up the cameras on Linux.
+それぞれのアームのハンドに、カメラ（Arducam B0495）を1台ずつ載せています。
+標準のUVCデバイスとして動くUSBカメラなので、ドライバーを追加する必要はありません。
+Linuxでのカメラの設定方法は[カメラのセットアップ](../../tutorial/setup.mdx#camera-setup)を参照してください。
 
-| Parameter | **Arducam B0495** |
+| 項目 | **Arducam B0495** |
 |---------------------------|----------------|
-| **Datasheet** | [Datasheet of B0495](https://www.arducam.com/downloads/datasheet/B0495_AR0234_Global_Shutter_USB3.0_Camera_Module_Datasheet.pdf) |
-| **Sensor** | AR0234 (color, global shutter) |
-| **Optical Format** | 1/2.6" |
-| **Resolution** | 1920×1200 (2.3MP) |
-| **Frame Rate (USB 3.0)** | 1920×1200 @ 50 fps, 960×600 @ 80 fps |
-| **Frame Rate (USB 2.0)** | 960×600 @ 10 fps |
-| **Output Format** | YUY2 |
-| **FOV** | 95° (D) × 82° (H) × 66° (V) |
-| **Lens** | M12 mount, EFL 3.6 mm, F3.0 |
-| **Focus Type** | Manual focus |
-| **Default Focus Range** | 2 m – ∞ |
-| **Interface** | USB 3.2 Gen 1 (backward compatible with USB 2.0), Type-C, UVC |
-| **Power** | 5 V, 1.45 W max |
+| **データシート** | [B0495のデータシート](https://www.arducam.com/downloads/datasheet/B0495_AR0234_Global_Shutter_USB3.0_Camera_Module_Datasheet.pdf) |
+| **センサー** | AR0234（カラー、グローバルシャッター） |
+| **光学サイズ** | 1/2.6型 |
+| **解像度** | 1920×1200 (2.3MP) |
+| **フレームレート（USB 3.0）** | 1920×1200 @ 50 fps, 960×600 @ 80 fps |
+| **フレームレート（USB 2.0）** | 960×600 @ 10 fps |
+| **出力フォーマット** | YUY2 |
+| **視野角（FOV）** | 対角95°、水平82°、垂直66° |
+| **レンズ** | M12マウント、有効焦点距離（EFL）3.6 mm、F3.0 |
+| **フォーカス方式** | マニュアルフォーカス |
+| **初期状態のフォーカス範囲** | 2 m〜∞ |
+| **インターフェース** | USB 3.2 Gen 1（USB 2.0と下位互換）、Type-C、UVC |
+| **電源** | 5 V、最大1.45 W |
 
 :::info
-These are the specifications of the camera module in the Arducam datasheet.
-The effective field of view inside the gripper, including occlusion by the fingers, is not documented yet.
+これらはArducamのデータシートに載っているカメラモジュールの仕様です。
+グリッパーに組み込んだ状態で、指で隠れる部分を除いた実際の視野は、まだ記載していません。
 :::
