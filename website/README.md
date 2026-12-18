@@ -26,6 +26,10 @@ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+## Style guide
+
+[`style-guide.md`](style-guide.md) describes how to write the English docs.
+
 ## Heading IDs
 
 Every heading in `docs/` has an explicit ID such as `## Overview {/* #overview */}`. The IDs keep anchors such as `cli.mdx#troubleshooting` working after a page is translated. Don't change an existing ID, because it breaks links to the heading.
