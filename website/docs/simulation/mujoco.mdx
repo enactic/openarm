@@ -2,14 +2,13 @@
 sidebar_position: 3
 ---
 
-import BlockImage from '@site/src/components/BlockImage';
-import BlockVideo from '@site/src/components/BlockVideo';
-
 # MuJoCo
 
 OpenArm provides MJCF (MuJoCo XML) models of its robot arms and Cell for physics simulation in [MuJoCo](https://mujoco.org/).
 
-[Try OpenArm in your browser](https://enactic.github.io/openarm_mujoco/). The demo opens OpenArm Cell with two OpenArm 2.0 arms. Use the scene selector to try other tasks, or see the [Web controls](https://github.com/enactic/openarm_mujoco/blob/master/web/README.md) for keyboard and WebXR operation.
+[Try OpenArm in your browser](https://enactic.github.io/openarm_mujoco/). The demo opens OpenArm Cell with two OpenArm 2.0 arms. Use the scene selector to try other tasks, or see [the controls of the web demo](https://github.com/enactic/openarm_mujoco/blob/master/web/README.md) for keyboard and WebXR operation.
+
+For the OpenArm 1.0 models, see [MuJoCo in the OpenArm 1.0 docs](/1.0/simulation/mujoco).
 
 ## Run OpenArm Cell locally {/* #run-openarm-cell-locally */}
 
@@ -22,27 +21,18 @@ python -m pip install openarm-mujoco
 openarm-mujoco-launch
 ```
 
-The package includes the OpenArm 2.0 models and installs a compatible version of MuJoCo. The launcher opens the Cell at its `home` pose. The standard scene accepts joint position targets. For direct arm torque control, use `v2/pedestal/pedestal_effort.xml` in the [model repository](https://github.com/enactic/openarm_mujoco). It's OpenArm 2.0 on the pedestal without the Cell. Its arm actuators accept torques in N·m, and its grippers accept position targets.
+The package includes the OpenArm 2.0 models and installs a compatible version of MuJoCo. The launcher opens the Cell at its `home` pose. The default scene accepts joint position targets.
 
-## Open the OpenArm 1.0 bimanual example {/* #mujoco-tutorial */}
-
-<BlockImage src="simulation/mujoco/mjcf-bimanual.png" alt="OpenArm 1.0 bimanual model in MuJoCo" width="35%" />
-
-With the virtual environment above active, clone the model repository to get the OpenArm 1.0 models:
+For direct arm torque control, use `v2/pedestal/pedestal_effort.xml` in the [model repository](https://github.com/enactic/openarm_mujoco). It's OpenArm 2.0 on the pedestal without the Cell. Its arm actuators accept torques in N·m, and its grippers accept position targets. With the virtual environment above active, open it as follows:
 
 ```bash
 git clone https://github.com/enactic/openarm_mujoco.git
-cd openarm_mujoco
-openarm-mujoco-launch v1/pedestal/pedestal.xml
+openarm-mujoco-launch openarm_mujoco/v2/pedestal/pedestal_effort.xml
 ```
-
-This opens the position-controlled bimanual model on the pedestal with a floor and lights. To reproduce the floorless example in the video, open MuJoCo's native `simulate` viewer and drag `v1/openarm_bimanual.xml` from the checkout into its window. The viewer is available in the [MuJoCo binary releases](https://github.com/google-deepmind/mujoco/releases).
-
-<BlockVideo src="simulation/mujoco/tutorial.mp4" width="65%"/>
 
 ## Inspect collisions {/* #inspect-collisions */}
 
-In the native viewer, open **Group Enable → Geom groups**. Enable group **3** to see arm and gripper collisions, or group **4** for the enclosure and the lifter of OpenArm Cell. Hide the corresponding visual group (**2** for the arms, **1** for the Cell) to see the collision shapes underneath. Enable **Rendering → Model Elements → Convex Hull** to inspect the hulls used for mesh contacts.
+In the viewer that `openarm-mujoco-launch` opens, open **Group Enable → Geom groups**. Enable group **3** to see arm and gripper collisions, or group **4** for the enclosure and the lifter of OpenArm Cell. Hide the corresponding visual group (**2** for the arms, **1** for the Cell) to see the collision shapes underneath. Enable **Rendering → Model Elements → Convex Hull** to inspect the hulls used for mesh contacts.
 
 ## ROS 2 integration {/* #ros2-bridge-via-docker-and-websockets */}
 
