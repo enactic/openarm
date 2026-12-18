@@ -89,6 +89,8 @@
 | joint | 関節 | 「J1」などの関節の番号は訳さない |
 | mechanical limit | メカニカルリミット | 関節が可動範囲より先に回らないように、物理的に止める仕組み |
 | kinematics | 運動学 | 「identical kinematics」のように一致を言うときは「関節の構成が同じ」 |
+| coordinate transformation | 座標変換 | |
+| retargeting | リターゲティング | 人の動きを、体の形が違うロボットの動きに変換すること |
 | backdrivable | バックドライブできる | |
 | compliance | コンプライアンス | 外から力を受けたときに柔らかくたわむ性質。「法令遵守」と誤解されないよう、初出で「コンプライアンス（外から力を受けたときの柔らかさ）」と補う |
 | payload | 可搬重量 | |
@@ -114,6 +116,7 @@
 | reduction ratio | 減速比 | 「10:1」はそのまま書く |
 | bearing | ベアリング | 「cross-roller bearing」は「クロスローラーベアリング」、「ball bearing」は「ボールベアリング」 |
 | rigidity | 剛性 | |
+| CFRP | CFRP | 初出は「CFRP（炭素繊維強化プラスチック）」と補う |
 | gain | ゲイン | |
 | firmware | ファームウェア | |
 | calibration | キャリブレーション | |
