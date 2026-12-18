@@ -1,26 +1,27 @@
 ---
 slug: /teleop/
+translated_from: 73b712f6211d9d577ac4dd81e5f05135dc2cc9c6
 ---
 
 import BlockImage from '@site/src/components/BlockImage';
 
-# Leader-Follower Teleoperation
+# リーダー・フォロワーによる遠隔操作
 
-OpenArm supports 1:1 teleoperation from a **leader** arm to a **follower** arm in two control modes:
+OpenArmは**リーダーアーム**から**フォロワーアーム**への1:1の遠隔操作で、次の2つの制御モードに対応しています。
 
-## Unilateral Control {/* #unilateral-control */}
+## ユニラテラル制御 {/* #unilateral-control */}
 
-This is the **basic teleoperation setup**, where the follower arm directly mimics the leader’s movements through position commands.
-It’s a **one-way control** scheme — the leader sends motion commands, but no force feedback is returned.
+**基本となる遠隔操作の構成**です。フォロワーアームは位置の指令に従ってリーダーの動きを直接再現します。
+**単方向制御**なので、リーダーは動きの指令を送りますが、力のフィードバックは返されません。
 
-- **Pros:** Simple and robust; ideal for initial tests and free-space motion
-- **Cons:** No tactile feedback, making it easy to apply excessive force or lose alignment during contact tasks
-- **Best for:** Basic teleoperation, open-space manipulation, fast and lightweight operations without contact forces
+- **長所：** 単純で堅牢です。最初のテストや、物に触れない動きに最適です。
+- **短所：** 触覚のフィードバックがないので、物に触れる作業では力をかけすぎたり、位置がずれたりしやすくなります。
+- **向いている用途：** 基本的な遠隔操作、開けた空間での物の操作、接触による力がかからない高速で軽い作業です。
 
-<BlockImage src="teleop/leader-follower/unilateral.png" alt="Unilateral leader-follower control" width="100%" />
+<BlockImage src="teleop/leader-follower/unilateral.png" alt="ユニラテラル制御のリーダー・フォロワー" width="100%" />
 
-## Bilateral Control {/* #bilateral-control */}
+## バイラテラル制御 {/* #bilateral-control */}
 
-Bilateral control enables **two-way force feedback** between the leader and follower arms, allowing the operator to feel what the follower arm touches.
+バイラテラル制御はリーダーアームとフォロワーアームの間で**双方向の力のフィードバック**を実現します。これにより、操作する人はフォロワーアームが触れているものを感じ取れます。
 
-For detailed setup and configuration, see the [Bilateral Control guide](/teleop/leader-follower/bilateral-control/).
+詳しいセットアップと設定は、[バイラテラル制御のガイド](/teleop/leader-follower/bilateral-control/)を参照してください。
