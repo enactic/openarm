@@ -1,32 +1,33 @@
 ---
-title: Encoder Module
+title: エンコーダーモジュール
 sidebar_position: 2
+translated_from: 6f0561fea6c8c57614987042f7bf62a76b692966
 ---
 
 ```mdx-code-block
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-# Encoder Module
+# エンコーダーモジュール
 
-## Key features {/* #key-features */}
+## 主な特長 {/* #key-features */}
 
-All axes of OpenArm KER use a common encoder module.
-This advanced module design integrates a hardware limit, bearings, a magnetic encoder, and a driver, enabling the module to be applied to a wide range of systems.
+OpenArm KERのすべての軸に、共通のエンコーダーモジュールを使用しています。
+メカニカルリミット、ベアリング、磁気式エンコーダー、ドライバーを一体化した先進的なモジュール設計で、幅広いシステムに応用できます。
 
-<BlockImage src="hardware/openarm-ker/encoder-module/key-features.png" alt="Encoder Module" />
+<BlockImage src="hardware/openarm-ker/encoder-module/key-features.png" alt="エンコーダーモジュール" />
 
-## Daisy-Chain Communication {/* #daisy-chain-communication */}
+## デイジーチェーン通信 {/* #daisy-chain-communication */}
 
-The encoder modules support daisy-chain connection with individually assigned IDs.
-This allows even a 7+1 DoF robot arm controller to be configured as a simple system with minimal wiring.
+エンコーダーモジュールは、個別のIDを割り当てたデイジーチェーン接続に対応しています。
+これにより、7+1自由度のロボットアームのコントローラーでも、配線を最小限に抑えたシンプルなシステムにできます。
 
-<BlockImage src="hardware/openarm-ker/encoder-module/daisy-chain.png" alt="Daisy-Chain Communication" />
+<BlockImage src="hardware/openarm-ker/encoder-module/daisy-chain.png" alt="デイジーチェーン通信" />
 
-## Custom Configurations {/* #custom-configurations */}
+## カスタム構成 {/* #custom-configurations */}
 
-The encoder module integrates a magnetic encoder, bearings, a hardware limit, and a driver board into a compact body, while providing high mounting flexibility that allows it to be fixed from multiple directions.
+エンコーダーモジュールは、磁気式エンコーダー、ベアリング、メカニカルリミット、ドライバー基板をコンパクトな本体にまとめています。多方向から固定できるので、柔軟に取り付けられます。
 
-By taking advantage of this flexibility and designing custom frames to connect multiple modules, it can also serve as a foundation for building custom input devices tailored to specific applications.
+この柔軟性を活かし、複数のモジュールをつなぐフレームを独自に設計すれば、特定の用途に合わせたカスタム入力デバイスを構築するための基盤としても活用できます。
 
-<BlockImage src="hardware/openarm-ker/encoder-module/custom-configurations.png" alt="Custom Configurations" />
+<BlockImage src="hardware/openarm-ker/encoder-module/custom-configurations.png" alt="カスタム構成" />
