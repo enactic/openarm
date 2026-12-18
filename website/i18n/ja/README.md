@@ -82,8 +82,12 @@
 | teleoperation | 遠隔操作 | |
 | bilateral control | バイラテラル制御 | 初出は「双方向の力のフィードバック（バイラテラル制御）」のように補う |
 | unilateral control | ユニラテラル制御 | |
+| control mode | 制御モード | |
+| position command | 位置の指令 | |
 | force feedback | 力のフィードバック | |
+| tactile feedback | 触覚のフィードバック | |
 | contact-rich | 物に触れながら行う | 「contact-rich tasks」は「物に触れながら行う作業」 |
+| free-space motion | 物に触れない動き | |
 | teaching | 教示 | ロボットに動作を教えること |
 | DOF | 自由度 | 「7DOF」は「7自由度」 |
 | joint | 関節 | 「J1」などの関節の番号は訳さない |
