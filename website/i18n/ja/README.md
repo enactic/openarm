@@ -101,6 +101,7 @@
 | nominal / peak | 定格 / 最大 | 「nominal payload」は「定格可搬重量」 |
 | end-effector | エンドエフェクター | |
 | gripper | グリッパー | 「parallel gripper」は「平行グリッパー」 |
+| trigger | トリガー | |
 | in-hand camera | ハンドに載せたカメラ | |
 | linkage | リンク機構 | 「linkage-driven」は「リンク機構で動く」 |
 | wrist camera | 手首のカメラ | |
@@ -126,6 +127,7 @@
 | firmware | ファームウェア | |
 | calibration | キャリブレーション | |
 | zero position | ゼロ位置 | |
+| jig | 治具 | |
 | baudrate | ボーレート | |
 | termination resistor | 終端抵抗 | |
 | emergency stop | 非常停止 | |
@@ -133,6 +135,8 @@
 | floor load capacity | 床の耐荷重 | |
 | wiring | 配線 | |
 | assembly | 組み立て | |
+| screw | ねじ | 「M2 screw」は「M2ねじ」 |
+| snap fit | スナップフィット | |
 | body（CAD） | ボディー | CADのファイルに入っている1つの立体。「body 1」は「ボディー1」 |
 | bill of materials (BOM) | 部品表（BOM） | 初出以外は「BOM」でもよい |
 | off-the-shelf | 市販の | 「off-the-shelf parts」は「市販部品」。自分で作る部品（3Dプリントや加工の部品）と対になる |
