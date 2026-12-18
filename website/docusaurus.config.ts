@@ -137,6 +137,8 @@ const config: Config = {
           { from: '/api-reference/setup/run-demo', to: '/setup/openarm-setup/run-demo' },
           { from: '/api-reference/setup/motor-firmware-update', to: '/setup/openarm-setup/motor-firmware-update' },
           { from: '/tutorial/data-collection', to: '/tutorial/data-collection-vr' },
+          // The Isaac Lab page for OpenArm 1.0 was removed from the 2.0 docs
+          { from: '/simulation', to: '/1.0/simulation/' },
           // The OpenArm Cell jig is replaced by the calibration with the mechanical limits
           { from: '/hardware/openarm-cell/calibration-workflow', to: '/setup/openarm-setup/motor-config#zero-position-calibration-in-openarm-cell' }
         ],
@@ -147,6 +149,7 @@ const config: Config = {
             '/1.0/hardware/specifications',
             '/1.0/hardware/wiring-and-casing-guide',
             '/1.0/software',
+            '/1.0/teleop',
           ];
           if (!removedInV2.some((path) => existingPath.startsWith(path))) {
             return;
