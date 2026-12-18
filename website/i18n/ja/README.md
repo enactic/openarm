@@ -105,6 +105,7 @@
 | field of view (FOV) | 視野 | 仕様の角度の「FOV」は「視野角（FOV）」 |
 | base / pedestal | 台座 | |
 | lifter | リフター | OpenArm Cellの昇降装置 |
+| Z-axis | Z軸 | |
 | enclosure | 筐体 | OpenArm Cellの外側の枠 |
 | workpiece | 作業対象物 | |
 | area sensor | エリアセンサー | |
@@ -125,17 +126,21 @@
 | termination resistor | 終端抵抗 | |
 | emergency stop | 非常停止 | |
 | power supply | 電源 | |
+| floor load capacity | 床の耐荷重 | |
 | wiring | 配線 | |
 | assembly | 組み立て | |
 | body（CAD） | ボディー | CADのファイルに入っている1つの立体。「body 1」は「ボディー1」 |
 | bill of materials (BOM) | 部品表（BOM） | 初出以外は「BOM」でもよい |
+| off-the-shelf | 市販の | 「off-the-shelf parts」は「市販部品」。自分で作る部品（3Dプリントや加工の部品）と対になる |
 | data collection | データ収集 | |
 | dataset | データセット | |
 | episode | エピソード | |
 | policy | ポリシー | |
+| foundation model | 基盤モデル | 「robotic foundation model」は「ロボットの基盤モデル」 |
 | training | 学習 | |
 | inference | 推論 | |
 | evaluation | 評価 | 「auto-evaluation」は「自動評価」 |
+| benchmark | ベンチマーク | |
 | reproducible | 再現できる | 「reproducible research」のように研究を修飾するときは「再現性のある」 |
 | dataflow | データフロー | doraのデータフロー |
 | node | ノード | |

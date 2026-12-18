@@ -1,28 +1,29 @@
 ---
-title: General
+title: 基本情報
 sidebar_position: 1
+translated_from: fc6a4644567b72018ad54a29e4bd41717a1c7b8e
 ---
 
 ```mdx-code-block
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-# General
+# 基本情報
 
-## Key features {/* #key-features */}
+## 主な特長 {/* #key-features */}
 
-OpenArm Cell is developed to provide a standardized benchmark for accurately comparing and evaluating the performance of robotic foundation models.
-By defining not only the robot arm itself, but also all other elements that affect training and inference—including lighting, cameras, and calibration procedures—as part of a unified system, OpenArm Cell improves the reproducibility of model performance evaluation.
+OpenArm Cellはロボットの基盤モデルの性能を正確に比較・評価するため、標準化されたベンチマークとして開発されました。
+ロボットアームだけでなく、照明、カメラ、キャリブレーションの手順など、学習と推論に影響するあらゆる要素を1つのシステムの一部として定めることで、モデルの性能評価の再現性を向上させています。
 
 <BlockImage src="hardware/openarm-cell/general/openarm-cell.png" alt="OpenArm Cell" />
 
-## Manufacturing Information {/* #manufacturing-information */}
+## 製作のための情報 {/* #manufacturing-information */}
 
 <div style={{padding: '20px', border: '2px solid #e1e8ed', borderRadius: '8px', textAlign: 'center'}}>
-  <h3>📁 3DCAD and BOM</h3>
+  <h3>📁 3D CADと部品表（BOM）</h3>
   <div>
-    3D CAD data required for manufacturing and customization,
-    along with a bill of materials (BOM) containing purchasing information for each component.
+    製作やカスタマイズに必要な3D CADのデータと、
+    各部品の購入情報を載せた部品表（BOM）です。
   </div>
   <a href="https://drive.google.com/drive/folders/1HzonRqvZ_1FZSTvcW09gT69bLr4alACN" style={{
     display: 'inline-block',
@@ -32,37 +33,37 @@ By defining not only the robot arm itself, but also all other elements that affe
     textDecoration: 'none',
     borderRadius: '5px',
     fontWeight: 'bold'
-  }}>View Drive</a>
+  }}>ドライブを開く</a>
 </div>
 
-## General Dimensions {/* #general-dimensions */}
+## 全体の寸法 {/* #general-dimensions */}
 
-OpenArm Cell incorporates the manufacturing concept of a "cell" into the design philosophy of OpenArm, using widely available off-the-shelf components from companies such as MISUMI to construct the enclosure and power system.
-This approach provides a robust operating environment capable of withstanding repetitive task execution while maintaining excellent maintainability and component availability.
+OpenArm Cellは「セル」という製造コンセプトをOpenArmの設計思想に取り入れ、MISUMIなどの手に入りやすい市販部品を用いて筐体と電源系を組んでいます。
+これにより、繰り返しの作業に耐える堅牢な動作環境を実現しつつ、保守性に優れ、部品も調達しやすくなっています。
 
-The system also features a vertically adjustable Z-axis, enabling flexible task execution that can adapt to different workpiece heights and layouts.
+また、上下に調整できるZ軸を備えているので、作業対象物の高さや配置の違いに合わせて、柔軟に作業できます。
 
-<BlockImage src="hardware/openarm-cell/general/dimensions.png" alt="OpenArm Cell Dimensions" />
+<BlockImage src="hardware/openarm-cell/general/dimensions.png" alt="OpenArm Cellの寸法" />
 
 :::warning
 
-Please ensure that the available electrical capacity and floor load capacity at the installation site are sufficient for the number of OpenArm Cell units to be deployed.
-As a general reference, each OpenArm Cell weighs approximately 100 kg and consumes approximately 480 W, plus the power required by the installed PC.
-Actual weight and power consumption may vary depending on the specific equipment configuration.
+設置場所の電気容量と床の耐荷重が、導入するOpenArm Cellの台数に対して十分であることを確認してください。
+目安として、OpenArm Cellは1台あたり重さが約100 kg、消費電力が約480 Wで、これに加えて設置するPCの電力が必要です。
+実際の重さおよび消費電力は、機器の構成によって変わる場合があります。
 
 :::
 
 :::warning
 
-Please verify in advance that all access routes from the building entrance to the installation location—including door widths and heights, as well as elevator dimensions—provide adequate clearance for physical transport and installation.
+建物の入口から設置場所までのすべての経路（ドアの幅と高さ、エレベーターの寸法を含む）に、運び込みと設置に十分な余裕があることを、事前に確認してください。
 
 :::
 
-## Operational Support Features {/* #operational-support-features */}
+## 運用を支える機能 {/* #operational-support-features */}
 
 ### Reach-In Stop {/* #reach-in-stop */}
 
-OpenArm Cell is equipped with an intrusion detection system based on area sensors.
-It detects unexpected entry into the workspace during operation and automatically shuts off power, helping to ensure the safe and reliable management of the experimental environment.
+OpenArm Cellには、エリアセンサーによる侵入検知システムが搭載されています。
+運転中の作業スペースへの予期しない侵入を検知すると自動的に電源を遮断することで、実験環境の安全かつ確実な管理に寄与します。
 
-<BlockImage src="hardware/openarm-cell/general/reach-in-stop.gif" alt="OpenArm Cell Reach-In Stop" width="90%" />
+<BlockImage src="hardware/openarm-cell/general/reach-in-stop.gif" alt="OpenArm CellのReach-In Stop" width="90%" />
