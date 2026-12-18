@@ -1,33 +1,34 @@
 ---
-title: General
+title: 基本情報
 sidebar_position: 1
+translated_from: 2fb01ce3505f9f6cf67dec79d2fa7ae05a11a917
 ---
 
 ```mdx-code-block
 import BlockImage from '@site/src/components/BlockImage';
 ```
 
-# General
+# 基本情報
 
-## Key features {/* #key-features */}
+## 主な特長 {/* #key-features */}
 
-OpenArm KER (Kinematic Equivalent Replica) is a motorless leader arm designed to enable intuitive operation of OpenArm 2.0.
-Its joints incorporate magnetic encoders and bearings, reducing operational resistance and helping to alleviate the physical load on the operator.
+OpenArm KER（Kinematic Equivalent Replica：運動学的に等価なレプリカ）は、OpenArm 2.0を直感的に操作できるように設計された、モーターのないリーダーアームです。
+関節には磁気式エンコーダーとベアリングを組み込んでいます。これにより動かすときの抵抗が小さくなり、操作する人の体の負担の軽減に寄与します。
 
 <BlockImage src="hardware/openarm-ker/general/openarm-ker.png" alt="OpenArm KER" />
 
-OpenArm KER adopts a joint structure that exactly matches OpenArm 2.0, together with link lengths scaled to 70%.
-This enables high-precision 1:1 motion mapping without requiring any coordinate transformation or retargeting.
+OpenArm KERは、OpenArm 2.0と完全に一致する関節の構成と、70%に縮めたリンクの長さを採用しています。
+そのため、座標変換やリターゲティングをしなくても、KERとOpenArm 2.0の動きを高い精度で1:1に対応させられます。
 
-<BlockImage src="hardware/openarm-ker/general/ker-mapping.png" alt="OpenArm KER mapping" />
+<BlockImage src="hardware/openarm-ker/general/ker-mapping.png" alt="OpenArm KERの動きの対応" />
 
-## Manufacturing Information {/* #manufacturing-information */}
+## 製作のための情報 {/* #manufacturing-information */}
 
 <div style={{padding: '20px', border: '2px solid #e1e8ed', borderRadius: '8px', textAlign: 'center'}}>
-  <h3>📁 3DCAD and BOM</h3>
+  <h3>📁 3D CADと部品表（BOM）</h3>
   <div>
-    3D CAD data required for manufacturing and customization,
-    along with a bill of materials (BOM) containing purchasing information for each component.
+    製作やカスタマイズに必要な3D CADのデータと、
+    各部品の購入情報を載せた部品表（BOM）です。
   </div>
   <a href="https://drive.google.com/drive/folders/1ya1w0N8usQiRMLWSzRoTiGAqs4c1-ddp" style={{
     display: 'inline-block',
@@ -37,14 +38,14 @@ This enables high-precision 1:1 motion mapping without requiring any coordinate 
     textDecoration: 'none',
     borderRadius: '5px',
     fontWeight: 'bold'
-  }}>View Drive</a>
+  }}>ドライブを開く</a>
 </div>
 
-## General Dimensions {/* #general-dimensions */}
+## 全体の寸法 {/* #general-dimensions */}
 
-OpenArm KER achieves a lightweight body of 1.7 kg by combining lightweight CFRP pipes, machined aluminum parts, and resin components.
-Its shoulder-mounted backpack-style design allows smooth attachment within 30 seconds without assistance, while also fitting a wide range of body types.
+OpenArm KERは、軽量なCFRP（炭素繊維強化プラスチック）のパイプ、削り出しのアルミ部品、樹脂部品を組み合わせて、1.7 kgの軽さを実現しています。
+バックパックのように肩に背負う設計なので、ほかの人の手を借りずに30秒以内でスムーズに装着でき、さまざまな体格に対応しています。
 
-The backpack section can be folded, making it possible to store and transport OpenArm KER in a standard travel case.
+バックパックの部分は折りたためるので、OpenArm KERを一般的なスーツケースに入れて保管したり持ち運んだりできます。
 
-<BlockImage src="hardware/openarm-ker/general/general-dimensions.png" alt="OpenArm KER General Dimensions" />
+<BlockImage src="hardware/openarm-ker/general/general-dimensions.png" alt="OpenArm KERの全体の寸法" />
