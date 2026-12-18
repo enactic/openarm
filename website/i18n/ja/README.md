@@ -91,7 +91,7 @@
 | teaching | 教示 | ロボットに動作を教えること |
 | DOF | 自由度 | 「7DOF」は「7自由度」 |
 | joint | 関節 | 「J1」などの関節の番号は訳さない |
-| mechanical limit | メカニカルリミット | 関節が可動範囲より先に回らないように、物理的に止める仕組み |
+| mechanical limit | メカニカルリミット | 関節が可動範囲より先に回らないように、物理的に止める仕組み。「hardware limit」も同じ |
 | kinematics | 運動学 | 「identical kinematics」のように一致を言うときは「関節の構成が同じ」 |
 | coordinate transformation | 座標変換 | |
 | retargeting | リターゲティング | 人の動きを、体の形が違うロボットの動きに変換すること |
@@ -118,6 +118,9 @@
 | motor | モーター | |
 | encoder | エンコーダー | |
 | magnetic encoder | 磁気式エンコーダー | |
+| encoder module | エンコーダーモジュール | |
+| driver board | ドライバー基板 | |
+| daisy chain | デイジーチェーン | |
 | torque | トルク | |
 | reduction ratio | 減速比 | 「10:1」はそのまま書く |
 | bearing | ベアリング | 「cross-roller bearing」は「クロスローラーベアリング」、「ball bearing」は「ボールベアリング」 |
