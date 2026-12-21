@@ -77,6 +77,7 @@
 | 英語 | 訳 | メモ |
 |---|---|---|
 | arm | アーム | |
+| bimanual | 双腕 | 「bimanual setup」は「双腕の構成」 |
 | leader / follower | リーダー / フォロワー | 「leader arm」は「リーダーアーム」 |
 | leader-follower | リーダー・フォロワー | |
 | teleoperation | 遠隔操作 | |
@@ -124,6 +125,7 @@
 | torque | トルク | |
 | reduction ratio | 減速比 | 「10:1」はそのまま書く |
 | bearing | ベアリング | 「cross-roller bearing」は「クロスローラーベアリング」、「ball bearing」は「ボールベアリング」 |
+| spur gear | 平歯車 | 「module 1.0」は「モジュール1.0」 |
 | rigidity | 剛性 | |
 | CFRP | CFRP | 初出は「CFRP（炭素繊維強化プラスチック）」と補う |
 | gain | ゲイン | |
@@ -140,9 +142,11 @@
 | assembly | 組み立て | |
 | screw | ねじ | 「M2 screw」は「M2ねじ」 |
 | snap fit | スナップフィット | |
+| bracket | ブラケット | |
 | body（CAD） | ボディー | CADのファイルに入っている1つの立体。「body 1」は「ボディー1」 |
 | bill of materials (BOM) | 部品表（BOM） | 初出以外は「BOM」でもよい |
 | off-the-shelf | 市販の | 「off-the-shelf parts」は「市販部品」。自分で作る部品（3Dプリントや加工の部品）と対になる |
+| manufactured part | 加工部品 | MISUMIのmeviyなどに注文して作ってもらう部品 |
 | data collection | データ収集 | |
 | dataset | データセット | |
 | episode | エピソード | |

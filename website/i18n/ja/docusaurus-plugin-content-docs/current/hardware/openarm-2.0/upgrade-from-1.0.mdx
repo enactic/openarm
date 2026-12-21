@@ -1,31 +1,32 @@
 ---
-title: Upgrade from 1.0
+title: 1.0からのアップグレード
 sidebar_position: 4
+translated_from: 4be0ffa4aec51b386b3d5346f7ab4024588935c7
 ---
 
-# Upgrade from 1.0
+# 1.0からのアップグレード
 
-If you already have an OpenArm 1.0, you don't need a complete 2.0 kit to upgrade.
-The arm structure, motors, and electronics are the same in 1.0 and 2.0.
-The upgrade replaces the gripper with the [2.0 gripper](./gripper.mdx) and swaps the J5 bracket.
+OpenArm 1.0をすでに持っている場合、アップグレードのために2.0のキットを丸ごと用意する必要はありません。
+アームの構造、モーター、電子部品は1.0と2.0で共通です。
+アップグレードではグリッパーを[2.0のグリッパー](./gripper.mdx)に替え、J5のブラケットを交換します。
 
-This page lists only the parts you need to order for the upgrade.
-Quantities are for a bimanual setup (right and left arm), the same as the [OpenArm 2.0 BOM](./general.mdx#manufacturing-information).
+このページではアップグレードのために注文する必要がある部品だけを掲載しています。
+数量は、[OpenArm 2.0の部品表（BOM）](./general.mdx#manufacturing-information)と同じく、双腕（右アームと左アーム）の構成の場合です。
 
-## What changes {/* #what-changes */}
+## 変わる部分 {/* #what-changes */}
 
-| Part | 1.0 | 2.0 |
+| 部品 | 1.0 | 2.0 |
 |---|---|---|
-| Gripper | Linkage-driven parallel gripper | Compact gripper with an in-hand camera |
-| J5 bracket | `J5_A` (`MVTUP-ASN-48P-5C724-L`) | `J5_A_rotate90` (`MVTUP-ASN-4EW-3BJ7T-L`) |
-| J3-J4 cover and J4 cable holders | 1.0 version | 2.0 version (3D printed) |
+| グリッパー | リンク機構で動く平行グリッパー | ハンドに載せたカメラ付きのコンパクトなグリッパー |
+| J5のブラケット | `J5_A` (`MVTUP-ASN-48P-5C724-L`) | `J5_A_rotate90` (`MVTUP-ASN-4EW-3BJ7T-L`) |
+| J3-J4のカバーとJ4のケーブルホルダー | 1.0用 | 2.0用（3Dプリント） |
 
-## Manufactured parts {/* #manufactured-parts */}
+## 加工部品 {/* #manufactured-parts */}
 
-These parts are made to order by MISUMI meviy.
-You can find each part by searching its model number on [meviy](https://meviy.misumi-ec.com/ja-jp/app/search-product-part-number).
+これらの部品は、MISUMI meviyにて受注生産されています。
+各部品は、[meviy](https://meviy.misumi-ec.com/ja-jp/app/search-product-part-number)で型番を検索すると見つかります。
 
-| Part | Model No. | Quantity |
+| 部品 | 型番 | 数量 |
 |---|---|---|
 | J5_A_rotate90 | MVTUP-ASN-4EW-3BJ7T-L | 2 |
 | end-efector_base_4310 | MVBLK-ASN-4L6-XGNZZ-L | 2 |
@@ -40,40 +41,40 @@ You can find each part by searching its model number on [meviy](https://meviy.mi
 | camera_mount_4310 | MVSHM-3N01548-4L6-ABKNZ-L | 1 |
 | camera_mount_4310_mir | MVSHM-3N01548-4L6-59WNR-L | 1 |
 
-## Off-the-shelf parts {/* #off-the-shelf-parts */}
+## 市販部品 {/* #off-the-shelf-parts */}
 
-| Part | Model No. | Quantity | Supplier |
+| 部品 | 型番 | 数量 | 購入先 |
 |---|---|---|---|
-| M3x6 bolt | CBE3-6 | 14 | MISUMI |
-| M3x8 bolt | CBE3-8 | 56 | MISUMI |
-| M3x10 bolt | CBE3-10 | 12 | MISUMI |
-| M3x20 bolt | CBE3-20 | 12 | MISUMI |
-| Ultra low profile socket head cap screw | CBSTNR3-6 | 12 | MISUMI |
-| M2x4 bolt | SCB2-4 | 8 | MISUMI |
-| Spur gear, module 1.0 | SL-GEAHS1.0-36-6-A-17-QFC24-M3 | 4 | MISUMI |
-| Ball bearing | B6802ZZ | 2 | MISUMI |
-| General-purpose pin g6 | MSGS3-10 | 4 | MISUMI |
-| General-purpose pin g6 | MSGS4-8 | 4 | MISUMI |
-| In-hand camera | B0495 | 2 | Arducam |
-| Camera cable (1 m) | 20302 | 2 | UGREEN |
+| M3×6のボルト | CBE3-6 | 14 | MISUMI |
+| M3×8のボルト | CBE3-8 | 56 | MISUMI |
+| M3×10のボルト | CBE3-10 | 12 | MISUMI |
+| M3×20のボルト | CBE3-20 | 12 | MISUMI |
+| 超極低頭ボルト（六角穴タイプ） | CBSTNR3-6 | 12 | MISUMI |
+| M2×4のボルト | SCB2-4 | 8 | MISUMI |
+| 平歯車（モジュール1.0） | SL-GEAHS1.0-36-6-A-17-QFC24-M3 | 4 | MISUMI |
+| ボールベアリング | B6802ZZ | 2 | MISUMI |
+| 汎用ピン（g6） | MSGS3-10 | 4 | MISUMI |
+| 汎用ピン（g6） | MSGS4-8 | 4 | MISUMI |
+| ハンドに載せたカメラ | B0495 | 2 | Arducam |
+| カメラのケーブル（1 m） | 20302 | 2 | UGREEN |
 
-The head stereo camera (ZED mini) and the USB hub for the cameras are listed separately in the BOM.
-Order them too if you want the same camera setup as a complete OpenArm 2.0.
-If you add the head stereo camera, print the head cover, and replace the front chest cover (`Chest-cover_A` in 1.x) with body 2 of `OpenArm_2.0_Chest_Cover.STEP`.
-See [Head Stereo Camera](./general.mdx#head-stereo-camera).
+頭部のステレオカメラ（ZED mini）と、カメラ用のUSBハブは、部品表（BOM）に個別に記載されています。
+OpenArm 2.0一式と同じカメラの構成にする場合は、これらも注文してください。
+頭部のステレオカメラを付ける場合は、頭部のカバーをプリントし、胸の前面カバー（1.xの`Chest-cover_A`）を`OpenArm_2.0_Chest_Cover.STEP`のボディー2に交換してください。
+[頭部のステレオカメラ](./general.mdx#head-stereo-camera)を参照してください。
 
-## 3D printed parts {/* #3d-printed-parts */}
+## 3Dプリントの部品 {/* #3d-printed-parts */}
 
-The files are in the [3D CAD data](./general.mdx#manufacturing-information).
+ファイルは[3D CADのデータ](./general.mdx#manufacturing-information)に含まれています。
 
-| Part | Quantity |
+| 部品 | 数量 |
 |---|---|
 | cable_holder_J4_A | 2 |
 | cable_holder_J4_B | 2 |
-| J3-J4_cover_v2.0 (body 2) | 2 |
+| J3-J4_cover_v2.0（ボディー2） | 2 |
 | end-efector_cover_4310 | 1 |
 | end-efector_cover_4310_mir | 1 |
-| end-efector_finger_L_v5_4310 (body 4) | 2 |
-| end-efector_finger_R_v5_4310 (body 1) | 2 |
-| OpenArm_2.0_Head_Cover (both bodies, only with the head stereo camera) | 1 |
-| OpenArm_2.0_Chest_Cover (body 2, only with the head stereo camera) | 1 |
+| end-efector_finger_L_v5_4310（ボディー4） | 2 |
+| end-efector_finger_R_v5_4310（ボディー1） | 2 |
+| OpenArm_2.0_Head_Cover（両方のボディー。頭部のステレオカメラを付ける場合のみ） | 1 |
+| OpenArm_2.0_Chest_Cover（ボディー2。頭部のステレオカメラを付ける場合のみ） | 1 |
