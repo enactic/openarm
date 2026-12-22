@@ -20,7 +20,8 @@ Report feature requests and bugs to the appropriate repository in the [enactic o
 
   <p><strong>👍 Upvote issues</strong> that resonate with you, this helps us prioritize what the community wants most.</p>
   <p><strong>💡 Share your own ideas</strong> by creating new issues - no idea is too small or too ambitious!</p>
-  <p><strong>🔧 Unassigned issues = Open for pickup!</strong> Browse our issues and self-assign anything that interests you. No need to ask for permission, just start working and share your progress along the way in the comments!</p>
+  <p><strong>🔧 Unassigned issues = Open for pickup!</strong> Browse our issues and comment on anything that interests you to let others know that you're working on it. No need to ask for permission, just start working and share your progress along the way in the comments!</p>
+  <p><strong>🤝 Someone is already working on it?</strong> If a pull request for the issue already exists, review it instead of starting your own work. If someone commented that they're working on an issue but hasn't opened a pull request for a while, you can take it over. Comment on the issue before you start.</p>
 </div>
 
 ### Submit Issues For: {/* #submit-issues-for */}

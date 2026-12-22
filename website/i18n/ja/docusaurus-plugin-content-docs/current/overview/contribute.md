@@ -1,7 +1,7 @@
 ---
 title: コントリビューションガイド
 sidebar_position: 4
-translated_from: c186641d995c23c142d50ea29d7c202e57474614
+translated_from: a340fade7246595a8d9eab3b6c8681224e6a41d7
 ---
 
 import GitHubIssues from '@site/src/components/GitHubIssues';
@@ -21,7 +21,8 @@ import GitHubIssues from '@site/src/components/GitHubIssues';
 
   <p><strong>👍 共感するissueに投票</strong>してください。コミュニティーがいちばん求めているものから、優先して取り組めるようになります。</p>
   <p><strong>💡 自分のアイデアを共有</strong>するには、新しいissueを作成してください。どんなに小さなアイデアでも、野心的なアイデアでも構いません！</p>
-  <p><strong>🔧 担当者のいないissueは、誰でも取り組めます！</strong>issueを見て、興味のあるものに自分をアサインしてください。許可を求める必要はありません。すぐに取りかかって、進捗をコメントで共有しましょう！</p>
+  <p><strong>🔧 担当者のいないissueは、誰でも取り組めます！</strong>issueを見て、興味のあるものがあれば、取り組むことをコメントで知らせてください。許可を求める必要はありません。すぐに取りかかって、進捗をコメントで共有しましょう！</p>
+  <p><strong>🤝 すでに誰かが取り組んでいるissue</strong>にプルリクエストが出ていれば、自分で作業を始めずに、そのプルリクエストをレビューしてください。取り組むとコメントした人から、しばらくプルリクエストが出ていなければ、そのissueを引き取っても構いません。始める前に、issueにコメントしてください。</p>
 </div>
 
 ### issueで受け付けているもの {/* #submit-issues-for */}
