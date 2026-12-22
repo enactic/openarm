@@ -1,33 +1,34 @@
 ---
-title: Contribution Guide
+title: コントリビューションガイド
 sidebar_position: 4
+translated_from: c186641d995c23c142d50ea29d7c202e57474614
 ---
 
 import GitHubIssues from '@site/src/components/GitHubIssues';
 
-# Contribution Guide
+# コントリビューションガイド
 
-We welcome contributions from researchers, developers, makers, and enthusiasts at all levels! Whether you're sharing ideas, picking up tasks, or collaborating on projects, there's a place for you in the OpenArm community.
+研究者、開発者、制作者、愛好家など、あらゆるレベルの方からのコントリビューションを歓迎します！アイデアの共有、タスクの引き受け、プロジェクトでの協力など、どんな関わり方でも、OpenArmのコミュニティーに居場所があります。
 
-## 💡 GitHub Issues - Our Idea Pool {/* #-github-issues---our-idea-pool */}
+## 💡 GitHub Issues：アイデアを集める場所 {/* #-github-issues---our-idea-pool */}
 
-Report feature requests and bugs to the appropriate repository in the [enactic organization](https://github.com/enactic). If you have new project ideas or you're not sure which repository is the right place, [enactic/openarm](https://github.com/enactic/openarm) is a good default:
+機能のリクエストやバグは、[enactic](https://github.com/enactic)の中の該当するリポジトリーに報告してください。新しいプロジェクトのアイデアがある場合や、どのリポジトリーがよいか分からない場合は、[enactic/openarm](https://github.com/enactic/openarm)に出すのがおすすめです。
 
 <GitHubIssues />
 
 <div style={{padding: '20px', backgroundColor: '#e8f5e8', borderRadius: '10px', border: '1px solid #c3e6c3', margin: '20px 0'}}>
-  <h3>🎯 How It Works</h3>
+  <h3>🎯 参加のしかた</h3>
 
-  <p><strong>👍 Upvote issues</strong> that resonate with you, this helps us prioritize what the community wants most.</p>
-  <p><strong>💡 Share your own ideas</strong> by creating new issues - no idea is too small or too ambitious!</p>
-  <p><strong>🔧 Unassigned issues = Open for pickup!</strong> Browse our issues and self-assign anything that interests you. No need to ask for permission, just start working and share your progress along the way in the comments!</p>
+  <p><strong>👍 共感するissueに投票</strong>してください。コミュニティーがいちばん求めているものから、優先して取り組めるようになります。</p>
+  <p><strong>💡 自分のアイデアを共有</strong>するには、新しいissueを作成してください。どんなに小さなアイデアでも、野心的なアイデアでも構いません！</p>
+  <p><strong>🔧 担当者のいないissueは、誰でも取り組めます！</strong>issueを見て、興味のあるものに自分をアサインしてください。許可を求める必要はありません。すぐに取りかかって、進捗をコメントで共有しましょう！</p>
 </div>
 
-### Submit Issues For: {/* #submit-issues-for */}
-- 💡 Project ideas and feature requests
-- 🐛 Bug reports and technical issues
-- 🗣️ Community discussions and feedback
-- 🚀 Roadmap suggestions and priorities
+### issueで受け付けているもの {/* #submit-issues-for */}
+- 💡 プロジェクトのアイデアや機能のリクエスト
+- 🐛 バグの報告や技術的な問題
+- 🗣️ コミュニティーでの議論やフィードバック
+- 🚀 ロードマップや優先順位についての提案
 
 <div style={{textAlign: 'center', margin: '20px 0'}}>
   <a href="https://github.com/enactic/openarm/issues" style={{
@@ -38,21 +39,21 @@ Report feature requests and bugs to the appropriate repository in the [enactic o
     textDecoration: 'none',
     borderRadius: '8px',
     fontWeight: 'bold'
-  }}>🙌 Submit or Pick Up Issues</a>
+  }}>🙌 issueを作成する・担当する</a>
 </div>
 
-## 💬 Discord - Connect & Collaborate {/* #-discord---connect--collaborate */}
+## 💬 Discord：つながって協力する {/* #-discord---connect--collaborate */}
 
-Join our Discord to find collaborators, share what you're building, and integrate projects together.
+Discordに参加して、一緒に取り組む仲間を見つけたり、制作中の作品を紹介したり、プロジェクトを連携させたりしましょう。
 
-| Channel | Purpose | Best For |
+| チャンネル | 用途 | 向いていること |
 |---------|---------|----------|
-| **#🌱｜projects** | Share builds, ideas, and find collaborators | Showcasing work, finding project partners |
-| **#❓｜faq** | Quick questions and community answers | Getting started, troubleshooting |
-| **#📦｜purchase** | Buy and sell OpenArm, kits, and parts | Finding manufacturers, buying or selling used units |
-| **#🚀｜updates** | Official announcements | Staying current with developments |
-| **#hardware** | Hardware discussions and improvements | Mechanical issues, design ideas |
-| **#controls** | Control algorithms and software | Development discussions, theory |
+| **#🌱｜projects** | 制作物やアイデアの共有、仲間探し | 作品の紹介、プロジェクトの仲間探し |
+| **#❓｜faq** | 簡単な質問と、コミュニティーからの回答 | 始めたばかりのときの質問、トラブルシューティング |
+| **#📦｜purchase** | OpenArm、キット、部品の売買 | 製造を頼める会社探し、中古ユニットの売買 |
+| **#🚀｜updates** | 公式アナウンス | 開発の最新情報を追う |
+| **#hardware** | ハードウェアの議論と改良 | 機構の問題、設計のアイデア |
+| **#controls** | 制御のアルゴリズムとソフトウェア | 開発の議論、理論 |
 
 <div style={{textAlign: 'center', margin: '20px 0'}}>
   <a href="https://discord.gg/FsZaZ4z3We" style={{
@@ -63,19 +64,19 @@ Join our Discord to find collaborators, share what you're building, and integrat
     textDecoration: 'none',
     borderRadius: '8px',
     fontWeight: 'bold'
-  }}>💬 Join Discord Community</a>
+  }}>💬 Discordのコミュニティーに参加</a>
 </div>
-## 🔧 Contributing Code & Fixes {/* #-contributing-code--fixes */}
+## 🔧 コードや修正のコントリビューション {/* #-contributing-code--fixes */}
 
-**Ready to submit your work?** We'd love to review your pull requests!
+**作業を提出する準備はできましたか？** プルリクエストのレビューを楽しみにしています！
 
 <div style={{padding: '20px', backgroundColor: '#fff3e0', borderRadius: '10px', border: '1px solid #ffe0b3', margin: '20px 0'}}>
-  <h4>📤 Pull Request Process</h4>
+  <h4>📤 プルリクエストの手順</h4>
   <ol>
-    <li><strong>Fork</strong> the relevant repository</li>
-    <li><strong>Create a branch</strong> for your changes</li>
-    <li><strong>Make your improvements</strong> - fix bugs, add features, improve docs</li>
-    <li><strong>Test thoroughly</strong> when possible</li>
-    <li><strong>Submit a pull request</strong> with a clear description of what you've built or fixed</li>
+    <li>関係するリポジトリーを<strong>フォーク</strong>します</li>
+    <li>変更のための<strong>ブランチを作成</strong>します</li>
+    <li><strong>改善</strong>します（バグ修正、機能追加、ドキュメント改善など）</li>
+    <li>できるかぎり<strong>十分にテスト</strong>します</li>
+    <li>作成した内容や修正点を分かりやすく説明して、<strong>プルリクエストを提出</strong>します</li>
   </ol>
 </div>

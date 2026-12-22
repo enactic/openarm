@@ -165,6 +165,7 @@
 | pull request | プルリクエスト | |
 | contributor | コントリビューター | |
 | community | コミュニティー | |
+| maker | 制作者 | 自分でものを作る人。製造会社（manufacturer）の「メーカー」と区別する |
 | General（ページの題名） | 基本情報 | 「Overview」の訳の「概要」と分ける |
 
 ## 判断の例
