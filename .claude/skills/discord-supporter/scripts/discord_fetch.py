@@ -28,8 +28,10 @@ Usage:
       List the public channels that would be scanned.
 
 "Public" means channels that the @everyone role is allowed to view.
-On the very first run (no state yet) only messages from the last --since
-window (default 24h) are shown so the whole history is not dumped.
+A channel or thread that has no "last seen" marker yet, such as a thread
+created after the last check, is read from the time of the last committed
+check. On the very first run (no state yet) only messages from the last
+--since window (default 24h) are shown so the whole history is not dumped.
 """
 
 import argparse
@@ -155,7 +157,7 @@ def render(container, messages, heading):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--since", type=parse_duration, default=parse_duration("24h"),
-                   help="window used when a channel has no last-seen marker")
+                   help="window used on the first run (no state yet)")
     p.add_argument("--include-bots", action="store_true",
                    help="include messages written by bots (default: skip)")
     p.add_argument("--commit", action="store_true",
@@ -176,6 +178,11 @@ def main():
     if args.commit:
         pending = state.get("pending", {})
         if not pending:
+            # The previous fetch found no messages, but it still checked up
+            # to its time.
+            if "pending_check" in state:
+                state["last_check"] = state.pop("pending_check")
+                api.save_state(state)
             print("Nothing pending.")
             return
         last_seen = state.get("last_seen", {})
@@ -191,6 +198,8 @@ def main():
                 p.error(f"--hold: message {message_id} is not in the previous fetch")
             pending[channel_id] = str(min(marker, int(pending[channel_id])))
         state["last_seen"].update(pending)
+        if "pending_check" in state:
+            state["last_check"] = state.pop("pending_check")
         # Remember held IDs so that archived threads are still scanned.
         state["held"] = sorted({channel_id for channel_id, _ in args.hold})
         state["pending"] = {}
@@ -205,8 +214,18 @@ def main():
             print(f"{c['id']}  #{c['name']}  ({kind})")
         return
 
-    cutoff = api.snowflake_from_time(time.time() - args.since)
+    now = api.snowflake_from_time(time.time())
     last_seen = state.get("last_seen", {})
+    # Read a channel or thread without a marker, such as a thread created
+    # after the last check, from the last check. State written before
+    # "last_check" existed only has markers, and the newest one is close to
+    # the last check.
+    if "last_check" in state:
+        cutoff = int(state["last_check"])
+    elif last_seen:
+        cutoff = max(int(marker) for marker in last_seen.values())
+    else:
+        cutoff = api.snowflake_from_time(time.time() - args.since)
     pending = {}
     scanned = set()
     sections = []
@@ -242,6 +261,7 @@ def main():
         scan(t, f"#{parent['name']} › {t['name']} (archived)")
 
     state["pending"] = pending
+    state["pending_check"] = str(now)
     api.save_state(state)
 
     print(f"# New Discord messages ({total})")

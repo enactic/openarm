@@ -32,8 +32,9 @@ guidelines).
 
    It prints every message in public channels and their active threads
    (plus threads held at the last commit, even if archived) since the last
-   committed check. Use `--since 7d` on a first run or after
-   a long gap; the default window is 24h when there is no marker.
+   committed check. A thread created since then is read from the last
+   check too. On a first run, the default window is 24h; use `--since 7d`
+   to read more.
 
 2. **Triage.** Go through the messages in order. For each one decide:
 
