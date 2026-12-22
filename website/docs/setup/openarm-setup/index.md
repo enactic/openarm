@@ -12,7 +12,7 @@ Make sure you have motors and communication devices at your hands.
 
 ### Hardware Requirements {/* #hardware-requirements */}
 - OpenArm robotic arm with Damiao motors
-- 24V power supply with appropriate current capacity
+- 24 V power supply with appropriate current capacity
 - Cables (the ones come with the motor package should be enough)
 
 ### Communication Device Requirements {/* #communication-device-requirements */}
